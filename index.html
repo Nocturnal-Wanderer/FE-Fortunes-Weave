@@ -132,7 +132,7 @@ var AVS="Alexandra:7.2,8.3,6.1,10.3;Benditz:9.3,7.2,8.1,7.3;Bonaventure:,,s,;Buc
 var AVD={};AVS.split(";").forEach(function(e){var p=e.split(":");AVD[norm(p[0])]=p[1].split(",")});
 var PS=[["Creek","Part II, chapter 2","Finish the paralogue “My Late Sister’s Accessory” in Part I.","S2"],["Nathan","Part II, chapter 3","Have Creek land the mercy blow on Nathan.","S2"],["Hong Hua","Part III","Automatic, also in the prologue.","S3"],["Troy","Part III","Automatic, also in the prologue.","S3"],["Orchel","Part III, section 1","Finish her paralogue.","S3"],["Talimun","Part III, section 1","Finish his paralogue.","S3"],["Anatolia","Part III, section 1","Finish her paralogue.","S3"],["Bertrand","Part III, section 1","Finish his paralogue.","S3"],["Centurion","Part III","Finish the quest “Rescue Centurio”.","S3"],["Aswan","Part III, section 5","Automatic.","S3"],["Tahonia","Part III, section 5","Automatic.","S3"],["Klapka","Part III, section 6","Automatic.","S3"]];
 var PD={};PS.forEach(function(p){PD[norm(p[0])]=p});
-var ALIAS={luludiya:"ludia",daito:"dadao",inioni:"inyoni",kiroika:"kiroc",centurion:"centurio",kale:"kalla",bonaparte:"bonaventure",kouka:"honghua",troia:"troy",scirocco:"sirocco",buccaneer:"buccar",michaela:"mikaela",kireek:"creek",karla:"kalla",salan:"shalan"};
+var ALIAS={luludiya:"ludia",daito:"dadao",inioni:"inyoni",kiroika:"kiroc",centurion:"centurio",kale:"kalla",bonaparte:"bonaventure",kouka:"honghua",troia:"troy",scirocco:"sirocco",buccaneer:"buccar",michaela:"mikaela",kireek:"creek",karla:"kalla",salan:"shalan",tiara:"tialla"};
 function kk(n){var k=norm(n);return ALIAS[k]||k}
 var REVAL={};Object.keys(ALIAS).forEach(function(a){var k=ALIAS[a];(REVAL[k]=REVAL[k]||[]).push(a.charAt(0).toUpperCase()+a.slice(1))});
 function cap(t){return String(t).charAt(0).toUpperCase()+String(t).slice(1)}
@@ -257,7 +257,7 @@ $("e-del").onclick=function(){
 $("add").onclick=function(){openEdit(null)};
 $("io").onclick=function(){$("io-t").value=JSON.stringify(st,null,1);$("io-m").textContent="";$("io-d").showModal()};
 $("io-x").onclick=function(){$("io-d").close()};
-var AL={tiara:"tialla",kouka:"honghua",troia:"troy",scirocco:"sirocco",buccaneer:"buccar",bonaparte:"bonaventure",michaela:"mikaela",kireek:"creek",karla:"kalla",salan:"shalan"};
+var AL={tiara:"tialla",kouka:"honghua",troia:"troy",scirocco:"sirocco",buccaneer:"buccar",bonaparte:"bonaventure",michaela:"mikaela",kireek:"creek",karla:"kalla",salan:"shalan",tiara:"tialla"};
 function shrink(f,cb){var r=new FileReader();r.onerror=function(){cb(null)};r.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);var x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(f)}
 $("bulk-b").onclick=function(){$("bulk-f").click()};
 $("bulk-f").onchange=function(){
