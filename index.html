@@ -46,8 +46,12 @@ small{color:var(--mut)}
 .ctb{display:flex;flex-wrap:wrap;gap:4px}
 .ctb button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--track);color:var(--mut);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
 .ctb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.ct>p{margin:6px 0 0;font-size:.85rem}
-.ct>p span{display:block;color:var(--mut);font-size:.75rem;font-weight:600}
+.ct>p{margin:6px 0 0;font-size:.85rem;line-height:1.45}
+.ct>p span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;margin-top:2px}
+.gr div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line);padding:2px 0;font-size:.82rem}
+.gr div i{font-style:normal;color:var(--mut);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.gr div b{font-weight:600;white-space:nowrap}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:420px}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
@@ -155,7 +159,7 @@ function lineFor(c){var k=norm(c.name),a=AVD[k],p=PD[k];
   if(a)return RT.map(function(n,i){return'<span><b>'+n+'</b> '+cell(a[i])+'</span>'}).join("");
   return p?'<span><b>'+p[1]+'</b></span>':""}
 function ctHtml(c){var k=kk(c.name),t=[];
-  if(GR[k])t.push(["Growth",'<span>Growth rates (no class bonuses)'+(k==="mu"?" · "+GRN:"")+'</span>'+S.map(function(s,i){return'<b>'+s[1]+' '+GR[k][i]+'%</b>'}).join("")]);
+  if(GR[k])t.push(["Growth",'<span>Growth rates (no class bonuses)'+(k==="mu"?" · "+GRN:"")+'</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'%</b></div>'}).join("")+'</div>']);
   if(GF[k])t.push(["Gifts",esc(GF[k])]);
   if(LK[k])t.push(["Likes &amp; interests",esc(LK[k])]);
   if(DK[k])t.push(["Dislikes",esc(DK[k])]);
