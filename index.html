@@ -46,8 +46,9 @@ small{color:var(--mut)}
 .ctb{display:flex;flex-wrap:wrap;gap:4px}
 .ctb button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--track);color:var(--mut);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
 .ctb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.ct>p{margin:6px 0 0;font-size:.85rem;line-height:1.45}
-.ct>p span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.ctc{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--ink)}
+.ctc span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.ctc>b:first-child{color:var(--acc)}
 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;margin-top:2px}
 .gr div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line);padding:2px 0;font-size:.82rem}
 .gr div i{font-style:normal;color:var(--mut);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
@@ -158,14 +159,15 @@ function cell(v){if(!v)return"–";if(v==="a")return"automatic";if(v==="s")retur
 function lineFor(c){var k=norm(c.name),a=AVD[k],p=PD[k];
   if(a)return RT.map(function(n,i){return'<span><b>'+n+'</b> '+cell(a[i])+'</span>'}).join("");
   return p?'<span><b>'+p[1]+'</b></span>':""}
+function escLead(s){s=String(s==null?"":s);var i=s.indexOf(":");return i<0?esc(s):"<b>"+esc(s.slice(0,i+1))+"</b>"+esc(s.slice(i+1))}
 function ctHtml(c){var k=kk(c.name),t=[];
   if(GR[k])t.push(["Growth",'<span>Growth rates (no class bonuses)'+(k==="mu"?" · "+GRN:"")+'</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'%</b></div>'}).join("")+'</div>']);
-  if(GF[k])t.push(["Gifts",esc(GF[k])]);
-  if(LK[k])t.push(["Likes &amp; interests",esc(LK[k])]);
-  if(DK[k])t.push(["Dislikes",esc(DK[k])]);
-  if(PE[k])t.push(["Personality",esc(PE[k])]);
+  if(GF[k])t.push(["Gifts",escLead(GF[k])]);
+  if(LK[k])t.push(["Likes",escLead(LK[k])]);
+  if(DK[k])t.push(["Dislikes",escLead(DK[k])]);
+  if(PE[k])t.push(["Personality",escLead(PE[k])]);
   if(!t.length)return"";
-  return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<p'+(i?' hidden':'')+'>'+x[1]+'</p>'}).join("")+'</div>'}
+  return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
 function ttl(k){return k==="0"?"From the start":k==="1"?"Automatic":k[0]==="R"?"Renown "+(+k.slice(1)):k==="S2"?"Part II (all routes)":"Part III (all routes)"}
 function item(c,n){var f=st.favs.indexOf(c.id)>-1,p=PD[norm(c.name)];
   return'<li'+(f?' class="fav"':'')+'>'+av(c)+'<span><span class="nm">'+(f?'★ ':'')+esc(c.name)+'</span>'+(p?'<span class="nt">'+esc(p[1])+'. '+esc(p[2])+'</span>':'')+'</span>'+(n?'<span class="st">'+n+'</span>':'')+'</li>'}
@@ -280,7 +282,7 @@ $("io-ok").onclick=function(){
 document.addEventListener("click",function(e){
   var tb=e.target.closest("[data-cti]");
   if(tb){var w=tb.closest(".ct"),i=+tb.dataset.cti;
-    [].slice.call(w.querySelectorAll("p")).forEach(function(p,j){p.hidden=j!==i});
+    [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
     [].slice.call(w.querySelectorAll(".ctb button")).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
     return}
   var f=e.target.closest("[data-fav]"),ed=e.target.closest("[data-edit]");
