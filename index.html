@@ -66,7 +66,7 @@ textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
 .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 .empty{color:var(--mut);padding:24px 0}
 .gh{font:700 1.15rem Cinzel,Georgia,serif;margin:24px 0 10px}.gh small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--mut)}
-.avl{margin-top:10px;font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--line)}.avl b{color:var(--ink);font-weight:600}
+.avl{margin-top:10px;font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 14px}.avl b{color:var(--ink);font-weight:600}
 .al{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
 .al li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .al li.fav{border-color:var(--gold)}
@@ -138,11 +138,12 @@ function kk(n){var k=norm(n);return ALIAS[k]||k}
 var REVAL={};Object.keys(ALIAS).forEach(function(a){var k=ALIAS[a];(REVAL[k]=REVAL[k]||[]).push(a.charAt(0).toUpperCase()+a.slice(1))});
 function cap(t){return String(t).charAt(0).toUpperCase()+String(t).slice(1)}
 function fb(t){return"img/Fire-Emblem-Fortunes-Weave_characters_"+String(t).replace(/ /g,"-")+".jpg"}
+function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
 function probeImgs(done){
  var left=st.chars.length;if(!left){done();return}
  function dec(){if(--left===0)done()}
  st.chars.forEach(function(c){
-  var k=kk(c.name),cands=[c.name].concat(REVAL[k]||[]);
+  var k=kk(c.name),cands=[c.name,cap(k)].concat(REVAL[k]||[]);
   var i=0;(function next(){
    if(i>=cands.length){dec();return}
    var src=fb(cands[i]),im=new Image();
@@ -196,7 +197,7 @@ function groups(list,card){
     if(l.length)h+='<h2 class="gh">'+x[1]+' <small>('+l.length+')</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
   return h}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function av(c){return c.img?'<img class="av" src="'+esc(c.img)+'" alt="">':c.fileImg?'<img class="av" src="'+esc(c.fileImg)+'" alt="" loading="lazy">':'<span class="av">'+esc(c.name.charAt(0))+'</span>'}
+function av(c){return c.img?'<img class="av" src="'+esc(c.img)+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)">':c.fileImg?'<img class="av" src="'+esc(c.fileImg)+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">':'<span class="av">'+esc(c.name.charAt(0))+'</span>'}
 function pv(){$("e-pv").innerHTML=pendingImg?'<img src="'+esc(pendingImg)+'" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">':esc(($("e-name").value||"?").charAt(0))}
 
 $("sort").innerHTML='<option value="fav">Favorites first</option><option value="name">Sort by name</option>';
@@ -217,7 +218,7 @@ function render(){
   } else {
     var card=function(c){
       var f=st.favs.indexOf(c.id)>-1;
-      return'<article class="card'+(f?' fav':'')+'"><button class="ph" data-edit="'+c.id+'" aria-label="Change image: '+esc(c.name)+'">'+(c.img||c.fileImg?'<img src="'+esc(c.img||c.fileImg)+'" alt="'+esc(c.name)+'" loading="lazy">':'<span class="ini">'+esc(c.name.charAt(0))+'</span>')+'</button><div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role)+'</small></div>'+
+      return'<article class="card'+(f?' fav':'')+'"><button class="ph" data-edit="'+c.id+'" aria-label="Change image: '+esc(c.name)+'">'+(c.img||c.fileImg?'<img src="'+esc(c.img||c.fileImg)+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">':'<span class="ini">'+esc(c.name.charAt(0))+'</span>')+'</button><div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role)+'</small></div>'+
       '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'★':'☆')+'</button></div>'+
       (lineFor(c)?'<p class="avl">'+lineFor(c)+'</p>':'')+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
     h=groups(list,card);
