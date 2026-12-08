@@ -19,3 +19,16 @@ De app zoekt bij elk karakter automatisch naar het bijbehorende bestand
 (op basis van de karakternaam, of de bekende alternatieve naam zoals
 Bonaparte, Centurion, Troia, Kouka). Afbeeldingen die een bezoeker zelf
 in de app uploadt gaan vóór de afbeeldingen uit deze map.
+
+**Radiant Dawn** (`radiant-dawn.html`) gebruikt dezelfde automatische zoekfunctie:
+
+    Radiant-Dawn_characters_<Naam>.png
+
+Voorbeelden:
+
+- `Radiant-Dawn_characters_Micaiah.png`
+- `Radiant-Dawn_characters_Black-Knight.png` (spaties worden een streepje)
+
+De meegeleverde Radiant Dawn-portretten komen van fireemblemwiki.org
+(© Nintendo / Intelligent Systems). Zelf geüploade afbeeldingen gaan ook
+hier vóór de bestanden uit deze map.
