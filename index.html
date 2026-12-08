@@ -146,7 +146,7 @@ function probeImgs(done){
  var left=st.chars.length;if(!left){done();return}
  function dec(){if(--left===0)done()}
  st.chars.forEach(function(c){
-  var k=kk(c.name),cands=[c.name,cap(k)].concat(REVAL[k]||[]);
+  var k=kk(c.name),cands=[c.name,cap(k)].concat(REVAL[k]||[]).filter(function(v,i,a){return a.indexOf(v)===i});
   var i=0;(function next(){
    if(i>=cands.length){dec();return}
    var src=fb(cands[i]),im=new Image();

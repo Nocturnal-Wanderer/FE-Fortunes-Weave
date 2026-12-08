@@ -8,17 +8,17 @@ Zet hier de karakterafbeeldingen in (jpg/png/webp).
 
 Voorbeelden:
 
-- `Fire-Emblem-Fortunes-Weave_characters_Bonaparte.jpg` (Bonaventure)
+- `Fire-Emblem-Fortunes-Weave_characters_Bonaventure.jpg`
 - `Fire-Emblem-Fortunes-Weave_characters_Centurion.jpg`
 - `Fire-Emblem-Fortunes-Weave_characters_Cai.jpg`
 - `Fire-Emblem-Fortunes-Weave_characters_Hong-Hua.jpg` (spaties worden een streepje)
 - `Fire-Emblem-Fortunes-Weave_characters_Sha-Lan.jpg`
 - `Fire-Emblem-Fortunes-Weave_characters_Yang-Jie.jpg`
 
-De app zoekt bij elk karakter automatisch naar het bijbehorende bestand
-(op basis van de karakternaam, of de bekende alternatieve naam zoals
-Bonaparte, Centurion, Troia, Kouka). Afbeeldingen die een bezoeker zelf
-in de app uploadt gaan vóór de afbeeldingen uit deze map.
+De app zoekt bij elk karakter automatisch naar het bestand met de naam
+van het karakter (eerste poging raakt; bekende alternatieve namen worden
+als reserve geprobeerd). Afbeeldingen die een bezoeker zelf in de app
+uploadt gaan vóór de afbeeldingen uit deze map.
 
 **Radiant Dawn** (`radiant-dawn.html`) gebruikt dezelfde automatische zoekfunctie:
 
