@@ -32,3 +32,16 @@ Voorbeelden:
 De meegeleverde Radiant Dawn-afbeeldingen zijn de officiële karakterkunst
 van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki).
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
+
+**Three Houses** (`three-houses.html`) gebruikt dezelfde automatische zoekfunctie:
+
+    Fire-Emblem-Three-Houses_characters_<Naam>.png
+
+Voorbeelden:
+
+- `Fire-Emblem-Three-Houses_characters_Byleth.png`
+- `Fire-Emblem-Three-Houses_characters_Bernadetta.png` (spaties worden een streepje)
+
+De meegeleverde Three Houses-afbeeldingen zijn de officiële `FETH`-karakterkunst
+van fireemblemwiki.org (© Nintendo / Intelligent Systems / Koei Tecmo / Fire Emblem Wiki).
+Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.

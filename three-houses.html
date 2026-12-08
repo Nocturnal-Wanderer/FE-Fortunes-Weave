@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fire Emblem: Three Houses \u2014 favorite characters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#ece7e2;--card:#faf8f5;--ink:#2b2024;--mut:#6f6066;--line:#d9cfc9;--acc:#8a2f3c;--gold:#b07a22;--track:#e5dbd4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17100f;--card:#221719;--ink:#f2e8e6;--mut:#ab959b;--line:#3d2a2e;--acc:#e08a96;--gold:#e0a94a;--track:#2e2124}}
+:root[data-theme="dark"]{--bg:#17100f;--card:#221719;--ink:#f2e8e6;--mut:#ab959b;--line:#3d2a2e;--acc:#e08a96;--gold:#e0a94a;--track:#2e2124}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 clamp(1.5rem,5vw,2.2rem)/1.15 Cinzel,Georgia,serif;margin:0 0 4px}
+a{color:var(--acc);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.sub{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:#fff}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+input[type=search]{flex:1 1 150px;min-width:0}
+button.b{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:16px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:hidden}
+.card.fav{border-color:var(--gold)}
+.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ini{font:700 4rem Cinzel,Georgia,serif;color:var(--mut);opacity:.6}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;margin:0 0 6px auto;background:var(--track);color:var(--mut);font:700 1.3rem Cinzel,Georgia,serif;overflow:hidden}
+.top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+h3{font:700 1.15rem/1.2 Cinzel,Georgia,serif;margin:0}
+small{color:var(--mut)}
+.star{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}
+.star.on{color:var(--gold)}
+.card .b{margin-top:10px;width:100%}
+.ct{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ctb{display:flex;flex-wrap:wrap;gap:4px}
+.ctb button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--track);color:var(--mut);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.ctb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.ctc{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--ink)}
+.ctc span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.ctc>b:first-child{color:var(--acc)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;margin-top:2px}
+.gr div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line);padding:2px 0;font-size:.82rem}
+.gr div i{font-style:normal;color:var(--mut);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.gr div b{font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--mut)}
+th{font:700 .95rem Cinzel,Georgia,serif}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.l{display:block;font-size:.85rem;color:var(--mut)}
+.l input{width:100%}
+textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:24px 0}
+.gh{font:700 1.15rem Cinzel,Georgia,serif;margin:24px 0 10px}.gh small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--mut)}
+.jn{margin-top:10px;font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--line)}
+.jn b{color:var(--ink);font-weight:600}
+.al{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.al li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.al li.fav{border-color:var(--gold)}
+.al .av{width:38px;height:38px;margin:0;font-size:1rem;flex:none}
+.al .nm{font-weight:600;display:block}.al .nt{display:block;font-size:.8rem;color:var(--mut)}
+.al .st{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Three Houses: Favorites</h1>
+<p class="sub">Pick your favorite characters and see when and how they join. Recruitment and growth rates from Serenes Forest, backgrounds from Fire Emblem Wiki.</p>
+<p class="sub" style="margin:-10px 0 18px">Playing another Fire Emblem? Try the <a href="index.html">Fortune\u2019s Weave version</a> or the <a href="radiant-dawn.html">Radiant Dawn version</a> of this page.</p>
+<div class="bar">
+<div class="tabs"><button id="t-all" aria-pressed="true">All</button><button id="t-fav" aria-pressed="false">Favorites</button><button id="t-av" aria-pressed="false">Availability</button></div>
+<input id="q" type="search" placeholder="Search character" aria-label="Search character">
+<select id="pf" aria-label="Filter by house"><option value="all">All houses</option><option value="BE">Black Eagles</option><option value="BL">Blue Lions</option><option value="GD">Golden Deer</option><option value="CH">Church of Seiros</option><option value="KN">Knights of Seiros</option><option value="DLC">DLC characters</option></select>
+<select id="sort" aria-label="Sort"></select>
+<button class="b p" id="add">Add character</button>
+<button class="b" id="io">Import and export</button>
+</div>
+<div id="warn" class="note" hidden>Saving to your browser failed; storage is probably full. Make a backup via Import and export.</div>
+<div id="out"></div>
+</main>
+
+<dialog id="ed">
+<h3 id="ed-t">Character</h3>
+<label class="l" style="margin-top:10px">Name<input id="e-name"></label>
+<label class="l" style="margin-top:8px">Class<input id="e-role"></label>
+<label class="l" style="margin-top:8px">House<select id="e-play" style="width:100%"><option value="BE">Black Eagles</option><option value="BL">Blue Lions</option><option value="GD">Golden Deer</option><option value="CH">Church of Seiros</option><option value="KN">Knights of Seiros</option><option value="DLC">DLC character</option><option value="">Unknown</option></select></label>
+<div class="act"><button class="b" id="e-del">Delete</button><button class="b" id="e-x">Cancel</button><button class="b p" id="e-ok">Save</button></div>
+</dialog>
+
+<dialog id="io-d">
+<h3>Import and export</h3>
+<p class="sub" style="margin:6px 0">Copy this JSON as a backup, or paste your own list and press Import.</p>
+<textarea id="io-t" spellcheck="false"></textarea>
+<p id="io-m" class="sub" style="margin:6px 0"></p>
+<div class="act"><button class="b" id="io-x">Close</button><button class="b p" id="io-ok">Import</button></div>
+</dialog>
+
+<script>
+var S=[["hp","HP"],["str","Str"],["mag","Mag"],["dex","Dex"],["spd","Spd"],["lck","Lck"],["def","Def"],["res","Res"],["cha","Cha"]];
+var KEY="fe3h-fav-v1",st=null,view="all",editId=null;
+var $=function(i){return document.getElementById(i)};
+function seed(){return{chars:["Byleth","Edelgard","Dimitri","Claude"].map(function(n){return{id:"r"+norm(n),name:n,role:"",house:""}}),favs:[]}}
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.chars)||!Array.isArray(st.favs))st=seed();
+
+/* name, class, house, join sort key, join label, recruit note */
+var CH=[
+["Byleth","Myrmidon","BY","start","From the start","Protagonist. Playable from the very start"],
+["Edelgard","Noble","BE","start","From the start (leading the Black Eagles)","Leads the Black Eagles from the start. Cannot be recruited in other houses"],
+["Hubert","Noble","BE","start","From the start (with Edelgard)","Joins with Edelgard from the start. Cannot be recruited in other houses"],
+["Ferdinand","Noble","BE","c02","From Chapter 2","Need 10 Dexterity and C in Heavy Armour"],
+["Linhardt","Noble","BE","c02","From Chapter 2","Need 10 Magic and C in Reason"],
+["Caspar","Noble","BE","c02","From Chapter 2","Need 10 Strength and C in Brawling"],
+["Bernadetta","Noble","BE","c02","From Chapter 2","Need 20 Strength and C in Bow"],
+["Dorothea","Commoner","BE","c02","From Chapter 2","Need 25 Charm and B in Authority"],
+["Petra","Commoner","BE","c02","From Chapter 2","Need 10 Dexterity and C in Riding"],
+["Dimitri","Noble","BL","start","From the start (leading the Blue Lions)","Leads the Blue Lions from the start. Cannot be recruited in other houses"],
+["Dedue","Commoner","BL","start","From the start (with Dimitri)","Joins with Dimitri from the start. Cannot be recruited in other houses"],
+["Felix","Noble","BL","c02","From Chapter 2","Need 15 Speed and B+ in Sword"],
+["Ashe","Commoner","BL","c02","From Chapter 2","Need 15 Charm and C in Lance. Leaves in Part 2 unless Edelgard or Dimitri are present; can be recruited again by defeating him in Chapter 15"],
+["Sylvain","Noble","BL","c02","From Chapter 2","Need 25 Charm and C in Reason. Joins automatically if the protagonist is female"],
+["Mercedes","Commoner","BL","c02","From Chapter 2","Need 15 Magic and C in Bow"],
+["Annette","Noble","BL","c02","From Chapter 2","Need 10 Magic and B in Faith"],
+["Ingrid","Noble","BL","c02","From Chapter 2","Need 15 Dexterity and D in Flying"],
+["Claude","Noble","GD","start","From the start (leading the Golden Deer)","Leads the Golden Deer from the start. Cannot be recruited in other houses"],
+["Lorenz","Noble","GD","c02","From Chapter 2","Need 20 Charm and C in Reason. Leaves in Part 2 unless Edelgard or Claude are present; can be recruited again by defeating him in Chapter 16"],
+["Raphael","Commoner","GD","c02","From Chapter 2","Need 20 Strength and C in Heavy Armour"],
+["Ignatz","Commoner","GD","c02","From Chapter 2","Need 10 Dexterity and B in Authority"],
+["Lysithea","Noble","GD","c02","From Chapter 2","Need 15 Magic and B in Faith. If Edelgard is present, also by defeating her in Chapter 14"],
+["Marianne","Noble","GD","c02","From Chapter 2","Need 10 Magic and C in Riding"],
+["Hilda","Noble","GD","c02","From Chapter 2","Need 30 Charm and C in Axe. If leading the Black Eagles, only from Chapter 12, after allying with the church"],
+["Leonie","Commoner","GD","c02","From Chapter 2","Need 15 Strength and C in Lance"],
+["Seteth","Wyvern Rider","CH","c12","Chapter 12","Joins automatically in Chapter 12. Unavailable if you oppose the church in Chapter 11"],
+["Flayn","Priest","CH","c07","Chapter 7","Joins automatically in Chapter 7. Leaves if you oppose the church in Chapter 11"],
+["Hanneman","Mage","CH","c08","Chapter 8","From Chapter 8, need Level 15"],
+["Manuela","Priest","CH","c08","Chapter 8","From Chapter 8, need Level 15"],
+["Cyril","Commoner","CH","c05","Chapter 5","From Chapter 5, need Level 10. If leading the Black Eagles, only from Chapter 12, after allying with the church"],
+["Catherine","Swordmaster","KN","c04","Chapter 4","From Chapter 4, need Level 15. If leading the Black Eagles, only from Chapter 12, after allying with the church"],
+["Alois","Warrior","KN","c11","Chapter 11","From Chapter 11, need Level 15"],
+["Gilbert","Fortress Knight","KN","c13","Chapter 13","Joins automatically from turn 3 of Chapter 13 (Blue Lions only)"],
+["Shamir","Sniper","KN","c06","Chapter 6","From Chapter 6, need Level 15. If leading the Black Eagles, joins automatically in Chapter 12"],
+["Yuri","Trickster","DLC","dlc","Cindered Shadows","Finish the Cindered Shadows side story, then recruit in the Abyss during Part 1"],
+["Balthus","War Monk","DLC","dlc","Cindered Shadows","Finish the Cindered Shadows side story, then recruit in the Abyss during Part 1"],
+["Constance","Dark Flier","DLC","dlc","Cindered Shadows","Finish the Cindered Shadows side story, then recruit in the Abyss during Part 1"],
+["Hapi","Valkyrie","DLC","dlc","Cindered Shadows","Finish the Cindered Shadows side story, then recruit in the Abyss during Part 1"],
+["Jeritza","Death Knight","DLC","c13","Chapter 13","Wave 3 DLC: joins automatically at the start of Part 2 (Chapter 13)"],
+["Anna","Merchant","DLC","dlc","DLC (wave 3)","Talk to her in the monastery from Chapter 2 onwards; no requirements"]
+];
+/* background stories, keyed by normalized name */
+var BIO={
+"alois":"In Imperial year 1135, Alois was as born the second son of a merchant family. Under unknown circumstances, Alois was left an orphan and had to live in a monastery in the Holy Kingdom of Faerghus. In 1146, Alois was discovered by Jeralt, one of the Knights of Seiros, who appointed Alois as his squire; Jeralt chose Alois due to Alois's resemblance to his previous squire, who had died of a plague.",
+"anna":"Anna belongs to the recurring clan of merchant sisters who appear across the Fire Emblem world, all sharp-eyed businesswomen with a gift for finding profit. In Three Houses she runs the marketplace at Garreg Mach as well as the monastery's secret shop, and became playable as paid DLC in wave 3, released on 8 November 2019.",
+"annette":"Annette is the niece of Baron Dominic. After the Tragedy of Duscur, her father, Gustave, abandoned Annette and her mother in shame. Annette then chose to follow his father's lead as she suspected he could have moved into Garreg Mach Monastery. For this reason, Annette slowly made her way into the Officers Academy by entering Fhirdiad's School of Sorcery, obtaining good grades in order to get a recommendation for her desired destination.",
+"ashe":"In 1163, Ashe was born to commoner parents in Gaspard. He grew up alongside with a younger brother and sister and he spent a lot of play with them. His father owned a restaurant and he would often help out around the kitchen. His parents were warm and caring. In the Faerghus epidemic shortly after 1165, his parents' died leaving him with the responsibility of caring for his younger siblings. It was difficult and some days he would starve.",
+"balthus":"Balthus was formerly the heir apparent of House Albrecht, a minor noble house of the Leicester Alliance. Balthus's mother is a woman from Kupala, a secluded village in the mountains of Fódlan's Throat; she wanted to see the world, so she left the village, and she fell in love with the head of House Albrecht.",
+"bernadetta":"Bernadetta is the only daughter of Count Grégoire von Varley, the Minister of Religious Affairs in the Adrestian Empire. Her mother is a civil official in Enbarr, widely regarded as a genius. Bernadetta was severely abused as a child by her greedy father, who only ever saw her as \"bait for a rich husband\". To \"train [her] to be a good wife\", he tied her to a chair for hours and taught her to be submissive and obedient.",
+"byleth":"Byleth was born of Jeralt, a Knight in the service of Rhea, and Sitri, a nun of the Church of Seiros in Imperial Year 1159, in critical condition and not breathing.",
+"caspar":"Caspar is the second son of Count Bergliez, Head of House Bergliez in Adrestia. Since he is not inheriting his father's title, he has decided to make a name for himself at the Officers Academy. He and Linhardt met each other in their youth and became friends. In 1180, Caspar enrolls in the Officers Academy at Garreg Mach Monastery and joins the Black Eagles, studying and fighting alongside them.",
+"catherine":"Cassandra is one of the scions of House Charon of Faerghus and an alumnus of the Officers Academy. In Imperial Year 1176, she turned in her friend Christophe to the Knights of Seiros due to the latter implicating himself in an assassination attempt of the Western Church against Archbishop Rhea, which the Church of Seiros—due to the delicate political climate of the time—covered up and made it seem like Christophe supported the Tragedy of Duscur instead.",
+"claude":"Khalid was born the son of the king of Almyra and a noble from Leicester. As a child, he often found himself discriminated against due to his Fódlan heritage. Khalid eventually left Almyra for Leicester and took up the pseudonym Claude von Riegan, but was again discriminated against due to his Almyran heritage.",
+"constance":"Constance von Nuvelle is the sole survivor of House Nuvelle, a noble house of the Adrestian Empire that fell during the Dagda and Brigid War. The Nouvelle family was ostracized by other noble houses due to their support for the emperor in the Insurrection of the Seven; during Adrestia's war with Dagda and Brigid, House Nuvelle was used as a sacrifice against the attacking forces, and all members of the family except Constance died in battle.",
+"cyril":"Cyril is a commoner born in Almyra. In Imperial Year 1170, Cyril lost his parents during a battle with Fódlan armies and ended up as an orphan, which forced him to grow and mature fairly quickly. In 1177, Cyril participated in one of Almyra's skirmishes in Fódlan's Throat and was captured, becoming one of the servants of House Goneril.",
+"dedue":"Dedue was born an ordinary commoner from the nation of Duscur. After the Tragedy of Duscur, where King Lambert of Faerghus was assassinated during peace talks with Duscur, Kingdom forces invaded and genocided Duscur in retribution for his death. Dedue was personally rescued from lynching by Lambert's son Dimitri, became one of the few survivors of the massacre, and developed an intense personal loyalty to the young prince.",
+"dimitri":"Dimitri is the crown prince of the Holy Kingdom of Faerghus. In Imperial Year 1171, Dimitri's maternal stepsister Princess Edelgard of the Adrestian Empire came to Faerghus with her uncle, Lord Arundel, and the two became fast friends. When she returned to the Empire in 1174, he gave her a dagger as a parting gift.",
+"dorothea":"Dorothea was born as the daughter of a maid to a nobleman in the Adrestian Empire. At a very young age her mother was forced out of the house where she worked and died of illness shortly thereafter. Dorothea was then left as an orphan to beg on the streets where she would sometimes sing alone. One time, she was overheard by some people, who invited her to become a songstress in the Mittelfrank Opera.",
+"edelgard":"Edelgard was born the ninth child of Emperor Ionius IX of the Adrestian Empire. In Imperial Year 1171, her uncle, Volkhard von Arundel took Edelgard to Faerghus to escape the Insurrection of the Seven. She befriended her maternal stepbrother, Dimitri Alexandre Blaiddyd. When she returned with to the Empire in 1174, he gave her a dagger as a parting gift.",
+"felix":"Felix is the eldest surviving son of the house of Duke Fraldarius, and is Dimitri's childhood friend. Felix had an older brother named Glenn, who died in battle while protecting Dimitri during the Tragedy of Duscur.",
+"ferdinand":"Ferdinand is the eldest son of the Aegir Dukedom, the family that passes down the position of prime minister for the Adrestian Empire. Ferdinand's father, Duke Aegir, stripped the power of Emperor, turning him into a puppet ruler. Because of this, Ferdinand tried to become the opposite of his father, by becoming the pinnacle of nobility and standing up for the commoners.",
+"flayn":"Flayn, born Cethleann, is a Nabatean born and raised in Enbarr by her father, Cichol, and her mother. Some time afterwards, she joined forces with Seiros, who was the only survivor of Nemesis's attack on Zanado; Cethleann became one of the legendary Four Saints along with her father and fellow Nabateans Macuil and Indech, gifted her blood to Seiros's Adrestian allies, and aided in Seiros's quest to defeat Nemesis and avenge their fallen kin.",
+"gilbert":"Gilbert was born Gustave Eddie Dominic, brother of Baron Dominic of the Holy Kingdom of Faerghus. He was originally a common soldier before being personally knighted by King Lambert and assigned to act as a combat instructor for both him and his son Dimitri. When the Tragedy of Duscur occurred, he personally saved Dimitri's life, but was far too late to save Lambert.",
+"hanneman":"Hanneman is a former Adrestian noble born in House Essar. In Imperial Year 1159, Hanneman became an authority on Crestology in the Empire due to his discoveries on Crest research. In 1164, his sister died due to mistreatment and abuses caused by her spouse seeking children bearing crests.",
+"hapi":"Hapi was born in the village of Saint Timotheos, a village hidden within a forest in the Adrestian Empire, and she lived there until she was nine years old. Wanting to see the world outside her village, Hapi ran away, but was quickly kidnapped by Cornelia and was experimented on for eight years; these experiments resulted in monsters being attracted to her whenever she sighs.",
+"hilda":"Hilda is the daughter of Duke Goneril, head of House Goneril in the Leicester Alliance, in charge of guarding Fódlan's Locket from any possible Almyran invasions ever since its construction in Imperial Year 1101. She has an older brother, Holst, who is known to be a great warrior. Hilda is quite lazy, asking to not be put into battle or passing her chores off to others.",
+"hubert":"Hubert was born as the eldest son of Marquis Vestra, the head of House Vestra of the Adrestian Empire. He began serving Edelgard early in his youth and was taught to be faithfully loyal to her, which in due time made Hubert develop a strong sense of loyalty towards Edelgard.",
+"ignatz":"Ignatz is the second son of a merchant family in Leicester. Since his brother is inheriting the family business, he has decided to attend the Officers Academy and become a knight, with his parents' blessing. In 1180, he enrolled in the Officers Academy at Garreg Mach Monastery and joined the Golden Deer, studying and fighting alongside them.",
+"ingrid":"Ingrid is the daughter of Count Galatea and a childhood friend of Dimitri, Felix, and Sylvain. She was previously betrothed to Glenn, Felix's elder brother, but Glenn died in the Tragedy of Duscur. In 1180, she enrolled in the Officers Academy at Garreg Mach Monastery and joined the Blue Lions, studying and fighting alongside them.",
+"jeritza":"Jeritza was born as Emile von Bartels, heir to House Bartels of Adrestia. His mother came from House Martritz and married his father for financial security for her daughter Mercedes after the fall of her house due to the death of Baron Martritz, but his father was only interested in her Crest and the potential heirs that could inherit it for his house.",
+"leonie":"Leonie is a hunter's daughter from the village of Sauin within the Leicester Alliance. When she was a child, her village hired mercenaries to defend themselves. This was Jeralt's mercenary group. Leonie saw Jeralt as someone that defended those who couldn't defend themselves, and asked him to be his apprentice. He taught her a few things before leaving the village, with the promise that they would reunite.",
+"linhardt":"Linhardt is the son of Waldemar, the Count of Hevring. He and Caspar met each other in their youth and became friends. In 1180, Linhardt enrolls in the Officers Academy at Garreg Mach Monastery and joins the Black Eagles, studying and fighting alongside them. After the timeskip, if Linhardt is a member of Byleth's class, he returns to Garreg Mach on the day of the millennium festival and accompanies them throughout the war.",
+"lorenz":"Lorenz is the eldest son of Count Gloucester, head of House Gloucester in the Leicester Alliance. In 1180, he enrolls in the Officers Academy at the Garreg Mach Monastery and joins the Golden Deer, studying and fighting alongside them. After the timeskip, on the Verdant Wind route and if recruited on the Crimson Flower route, he returns to Garreg Mach Monastery on the day of the millennium festival and accompanies Byleth throughout the war.",
+"lysithea":"Lysithea is the eldest daughter of the house of Count Ordelia, the head of House Ordelia of the Leicester Alliance, and a prodigy in magic. As a punishment to her house for having part in House Hrym's insurrection against the Adrestian Empire in Imperial Year 1168, Adrestian staff were sent by the Empire to replace the people involved.",
+"manuela":"In 1158, Manuela became a member of the Mittlefrank Opera Company in Adrestia, eventually achieving stardom after many sacrifices, unsavory acts and efforts three years later, becoming known as the \"Divine Songstress\" in the imperial capital. In 1171, she met and inspired Dorothea, who decided to follow in her footsteps. In 1174, she left the Opera and became a professor and doctor at the Officers Academy.",
+"marianne":"Marianne was born in a family descended from Maurice, who bore a cursed Crest. Her father told her to stay away from people as she had a curse that would turn her into a beast at night, and that her Crest brought misfortune to everyone she interacted with. As such, Marianne chose to stay away from people and preferred to talk to animals, particularly birds and horses.",
+"mercedes":"Mercedes was born to House Martritz of the Adrestian Empire, but the house fell into ruin when she was an infant. Her mother remarried into House Bartels and bore her stepfather a son, Emile, but her stepfather only valued her mother for her Crest. When she was approximately nine, she and her mother fled House Bartels and left Emile behind at his own request. The two traveled to Faerghus, and Mercedes came to reside at a church.",
+"petra":"Petra is a native of Brigid, a kingdom situated on a group of islands off the coast of the Adrestian Empire. In 1175, Petra lost her father during the Dagda and Brigid War at the hands of Count Bergliez, leaving her resentful against the Empire and House Bergliez.",
+"raphael":"Raphael is the son of a family of merchants from the Leicester Alliance, and an old friend of Ignatz. In Imperial Year 1177, his parents passed away in an unfortunate accident involving monsters, which is speculated to have been caused by Count Gloucester in an attempt to weaken Duke Riegan's influence in the Alliance. After this, Raphael and with his sister went to live with his grandparents.",
+"seteth":"Seteth, born Cichol, was one of the Children of the Goddess that lived in the ancient Fódlan. He met his wife in Enbarr, capital of the Adrestian Empire, with whom he had a daughter called Cethleann.",
+"shamir":"Shamir is a master archer and a former mercenary from Dagda. In Imperial Year 1175, she participated in the Dagda and Brigid War during which she lost her partner and lover to Adrestian forces. Afterwards, she left Dagda and traveled to Fódlan, living as a wanderer up until she was found and taken by Archbishop Rhea, who provided her shelter and a regular source of mercenary work.",
+"sylvain":"Sylvain is the second son of the house of Gautier. During his childhood, he was abused by his elder brother Miklan, who deeply resented him due to his Crest making him the favored child. Eventually, Miklan was disowned and left House Gautier. In 1180, he enrolled in the Officers Academy at Garreg Mach Monastery and joined the Blue Lions, studying and fighting alongside them.",
+"yuri":"Yuri was born to a prostitute in a poor town in western Faerghus. His father's whereabouts are unknown; Yuri never met him, and mentions he does not have any interest in knowing him. Yuri's mother took in an elderly man who could barely walk and nursed him back to health; in return, the old man taught Yuri how to read and write."
+};
+/* growth rates: HP, Str, Mag, Dex, Spd, Lck, Def, Res, Cha (%) */
+var GR={
+"alois":[45,45,20,35,40,30,40,20,40],
+"anna":[35,35,35,45,55,45,30,40,50],
+"annette":[25,30,50,50,35,35,20,30,35],
+"ashe":[35,35,25,55,50,40,20,35,25],
+"balthus":[50,50,30,25,30,20,45,30,30],
+"bernadetta":[35,35,20,55,50,25,20,30,35],
+"byleth":[45,45,35,45,45,45,35,30,45],
+"caspar":[55,45,25,45,45,40,30,20,25],
+"catherine":[50,50,25,40,55,30,30,20,25],
+"claude":[35,40,25,60,55,45,30,25,55],
+"constance":[20,20,60,30,35,15,15,30,25],
+"cyril":[35,20,15,40,40,30,10,10,15],
+"dedue":[60,50,15,30,20,25,50,10,30],
+"dimitri":[55,60,20,50,50,25,40,20,55],
+"dorothea":[40,20,40,45,40,35,15,35,40],
+"edelgard":[40,55,45,45,40,30,35,35,60],
+"felix":[45,55,30,45,55,40,30,20,30],
+"ferdinand":[50,45,20,40,50,40,35,20,40],
+"flayn":[25,25,55,45,35,15,25,50,45],
+"gilbert":[55,45,20,45,30,15,45,10,35],
+"hanneman":[40,30,55,45,20,35,25,40,35],
+"hapi":[35,35,45,45,40,20,15,45,25],
+"hilda":[50,45,25,30,50,35,35,20,50],
+"hubert":[35,30,55,45,45,35,25,40,35],
+"ignatz":[35,35,30,50,50,55,25,35,25],
+"ingrid":[40,35,35,40,60,45,30,40,45],
+"jeritza":[50,50,35,35,60,30,40,25,25],
+"leonie":[40,40,20,55,60,40,40,15,40],
+"linhardt":[30,30,45,40,40,45,30,45,20],
+"lorenz":[55,40,40,45,40,25,30,40,35],
+"lysithea":[20,15,60,60,50,15,10,25,25],
+"manuela":[50,35,35,40,60,35,30,25,50],
+"marianne":[35,20,50,40,40,35,15,45,40],
+"mercedes":[30,25,50,45,40,30,25,45,40],
+"petra":[45,40,25,50,60,45,30,15,35],
+"raphael":[65,50,15,35,15,35,45,10,25],
+"seteth":[50,45,35,50,50,25,30,25,45],
+"shamir":[35,40,20,55,40,55,20,15,30],
+"sylvain":[55,45,30,35,50,35,40,25,40],
+"yuri":[30,40,35,40,65,45,30,35,50]
+};
+
+var HL={BY:"Protagonist",BE:"Black Eagles",BL:"Blue Lions",GD:"Golden Deer",CH:"Church of Seiros",KN:"Knights of Seiros",DLC:"DLC characters"};
+var GORDER=["BY","BE","BL","GD","CH","KN","DLC"];
+var JORDER=["start","c02","c04","c05","c06","c07","c08","c11","c12","c13","dlc"];
+var JL={start:"From the start",c02:"From Chapter 2 (other houses\u2019 students)",c04:"Chapter 4",c05:"Chapter 5",c06:"Chapter 6",c07:"Chapter 7",c08:"Chapter 8",c11:"Chapter 11",c12:"Chapter 12",c13:"Chapter 13",dlc:"DLC (Cindered Shadows & wave 3)"};
+var D={};CH.forEach(function(r){D[norm(r[0])]=r});
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));$("warn").hidden=true}catch(e){$("warn").hidden=false}}
+if(!st.r1){CH.forEach(function(r){var k=norm(r[0]);if(!st.chars.some(function(c){return norm(c.name)===k}))st.chars.push({id:"r"+k,name:r[0],role:r[1],house:r[2]})});st.r1=1;save()}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function escLead(s){s=String(s==null?"":s);var i=s.indexOf(":");return i<0?esc(s):"<b>"+esc(s.slice(0,i+1))+"</b>"+esc(s.slice(i+1))}
+function chRec(c){var d=D[norm(c.name)];return d?d[5]:""}
+function chLbl(c){var d=D[norm(c.name)];return d?d[4]:""}
+function chHouse(c){var d=D[norm(c.name)];return d?d[2]:""}
+function ctHtml(c){var k=norm(c.name),t=[];
+  if(BIO[k])t.push(["Background",'<span>Background story</span>'+esc(BIO[k])]);
+  if(GR[k])t.push(["Growth",'<span>Growth rates (%)</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'</b></div>'}).join("")+'</div>']);
+  var rc=chRec(c);
+  if(rc)t.push(["Recruitment",'<span>How to recruit</span>'+escLead(rc)]);
+  return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
+function fb(t){return"img/Fire-Emblem-Three-Houses_characters_"+String(t).replace(/ /g,"-")+".png"}
+function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
+function av(c){return'<img class="av" src="'+esc(c.img||fb(c.name))+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">'}
+function item(c,n){var f=st.favs.indexOf(c.id)>-1,rc=chRec(c),h=chHouse(c);
+  return'<li'+(f?' class="fav"':'')+'>'+av(c)+'<span><span class="nm">'+(f?'\u2605 ':'')+esc(c.name)+'</span><span class="nt">'+esc(c.role||"")+(h&&c.role?' \u00b7 ':'')+(h?esc(HL[h]||""):"")+'</span></span>'+(n?'<span class="st">'+n+'</span>':'')+'</li>'}
+function availHtml(list){
+  var h='<p class="sub">After Chapter 1 you lead one house; its members join from the start. From Chapter 2 you can recruit students of other houses by meeting their stat and skill requirements \u2014 both drop as your support level with them rises (an A support removes them entirely). A B support can even make them offer to join on their own.</p>';
+  var G={};
+  list.forEach(function(c){var d=D[norm(c.name)];if(!d)return;
+    var k=d[3]||"start";(G[k]=G[k]||[]).push(c)});
+  var shown=0;
+  JORDER.forEach(function(k){
+    var grp=(G[k]||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    if(!grp.length)return;shown+=grp.length;
+    h+='<h2 class="gh">'+esc(JL[k])+' <small>('+grp.length+')</small></h2><ul class="al">'+grp.map(function(c){return item(c,"")}).join("")+'</ul>'});
+  Object.keys(G).forEach(function(k){if(JORDER.indexOf(k)<0&&G[k].length){shown+=G[k].length;h+='<h2 class="gh">'+esc(G[k][0].joinLabel||"Later")+' <small>('+G[k].length+')</small></h2><ul class="al">'+G[k].map(function(c){return item(c,"")}).join("")+'</ul>'}});
+  if(!shown)h+='<p class="empty">No characters found.</p>';
+  return h}
+function groups(list,card){
+  var h="";
+  GORDER.forEach(function(hk){
+    var l=list.filter(function(c){return chHouse(c)===hk});
+    if(l.length)h+='<h2 class="gh">'+esc(HL[hk])+' <small>('+l.length+')</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
+  var rest=list.filter(function(c){return GORDER.indexOf(chHouse(c))<0});
+  if(rest.length)h+='<h2 class="gh">Other <small>('+rest.length+')</small></h2><div class="grid">'+rest.map(card).join("")+'</div>';
+  return h}
+$("sort").innerHTML='<option value="fav">Favorites first</option><option value="name">Sort by name</option>';
+$("pf").value="all";
+function render(){
+  var q=$("q").value.toLowerCase(),sort=$("sort").value;
+  var list=st.chars.filter(function(c){return (c.name+" "+(c.role||"")).toLowerCase().indexOf(q)>-1});
+  var pf=$("pf").value;if(pf!=="all")list=list.filter(function(c){return chHouse(c)===pf});
+  if(view==="av"){$("out").innerHTML=availHtml(list);return}
+  if(view==="fav")list=list.filter(function(c){return st.favs.indexOf(c.id)>-1});
+  list.sort(function(a,b){if(sort==="fav"){var d=(st.favs.indexOf(b.id)>-1)-(st.favs.indexOf(a.id)>-1);return d||a.name.localeCompare(b.name)}return a.name.localeCompare(b.name)});
+  var h="";
+  if(!list.length){h='<p class="empty">'+(view==="fav"?"You have no favorites yet. Click the star on a character to pick one.":"No characters found.")+'</p>'}
+  else if(view==="fav"){
+    h='<div class="tw"><table><thead><tr><th></th>'+list.map(function(c){return'<th>'+av(c)+esc(c.name)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Class</td>'+list.map(function(c){return'<td>'+esc(c.role||"\u2013")+'</td>'}).join("")+'</tr><tr><td>House</td>'+list.map(function(c){var hk=chHouse(c);return'<td>'+esc(HL[hk]||"\u2013")+'</td>'}).join("")+'</tr><tr><td>Joins</td>'+list.map(function(c){return'<td>'+esc(chLbl(c)||"\u2013")+'</td>'}).join("")+'</tr>';
+    if(list.some(function(c){return GR[norm(c.name)]}))h+='<tr><td>Growth total</td>'+list.map(function(c){var g=GR[norm(c.name)];return'<td>'+(g?g.reduce(function(a,b){return a+b},0)+'%':'\u2013')+'</td>'}).join("")+'</tr>';
+    h+='</tbody></table></div>';
+  } else {
+    var card=function(c){
+      var f=st.favs.indexOf(c.id)>-1,hk=chHouse(c);
+      return'<article class="card'+(f?' fav':'')+'"><div class="ph"><img src="'+esc(c.img||fb(c.name))+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy"></div><div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role||"")+(hk&&c.role?' \u00b7 ':'')+(hk?esc(HL[hk]||""):"")+'</small></div>'+
+      '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'\u2605':'\u2606')+'</button></div>'+
+      '<p class="jn"><b>'+esc(chLbl(c)||"")+'</b>'+(chRec(c)?'<br>'+esc(chRec(c)):'')+'</p>'+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
+    h=groups(list,card);
+  }
+  $("out").innerHTML=h;
+}
+function openEdit(id){
+  editId=id;var c=id?st.chars.filter(function(x){return x.id===id})[0]:{name:"",role:""};
+  $("ed-t").textContent=id?"Edit character":"New character";
+  $("e-name").value=c.name;$("e-role").value=c.role||"";$("e-play").value=chHouse(c)||"";
+  $("e-del").style.display=id?"":"none";$("e-del").textContent="Delete";
+  $("ed").showModal();
+}
+$("e-ok").onclick=function(){
+  var name=$("e-name").value.trim();if(!name){$("e-name").focus();return}
+  if(editId){var c=st.chars.filter(function(x){return x.id===editId})[0];c.name=name;c.role=$("e-role").value.trim();c.house=$("e-play").value||undefined}
+  else st.chars.push({id:"c"+Date.now(),name:name,role:$("e-role").value.trim(),house:$("e-play").value||undefined});
+  save();$("ed").close();render();
+};
+$("e-x").onclick=function(){$("ed").close()};
+$("e-del").onclick=function(){
+  if($("e-del").textContent!=="Are you sure?"){$("e-del").textContent="Are you sure?";return}
+  st.chars=st.chars.filter(function(x){return x.id!==editId});st.favs=st.favs.filter(function(x){return x!==editId});
+  save();$("ed").close();render();
+};
+$("add").onclick=function(){openEdit(null)};
+$("io").onclick=function(){$("io-t").value=JSON.stringify(st,null,1);$("io-m").textContent="";$("io-d").showModal()};
+$("io-x").onclick=function(){$("io-d").close()};
+$("io-ok").onclick=function(){
+  try{var d=JSON.parse($("io-t").value);
+    if(!Array.isArray(d.chars))throw 0;
+    d.chars=d.chars.filter(function(c){return c&&c.name}).map(function(c,i){return{id:String(c.id||"i"+i),name:String(c.name),role:String(c.role||""),house:c.house?String(c.house):undefined}});
+    d.favs=Array.isArray(d.favs)?d.favs.map(String):[];
+    st=d;save();render();$("io-d").close();
+  }catch(e){$("io-m").textContent="This is not a valid list. It must contain an object with a chars array."}
+};
+document.addEventListener("click",function(e){
+  var tb=e.target.closest("[data-cti]");
+  if(tb){var w=tb.closest(".ct"),i=+tb.dataset.cti;
+    [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
+    [].slice.call(w.querySelectorAll(".ctb button")).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+    return}
+  var f=e.target.closest("[data-fav]"),ed=e.target.closest("[data-edit]");
+  if(f){var id=f.dataset.fav,ix=st.favs.indexOf(id);if(ix>-1)st.favs.splice(ix,1);else st.favs.push(id);save();render()}
+  if(ed)openEdit(ed.dataset.edit);
+});
+function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fav").setAttribute("aria-pressed",v==="fav");$("t-av").setAttribute("aria-pressed",v==="av");render()}
+$("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
+$("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
+render();
+</script>
+</body>
+</html>
