@@ -18,6 +18,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,sy
 main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
 h1{font:700 clamp(1.5rem,5vw,2.2rem)/1.15 Cinzel,Georgia,serif;margin:0 0 4px}
 a{color:var(--acc);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.gnav{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 18px}
+.gnav a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600}
+.gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .sub{color:var(--mut);margin:0 0 18px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
 .tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -80,7 +83,7 @@ textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
 <main>
 <h1>Fortune’s Weave: Favorites</h1>
 <p class="sub">Pick your favorite characters and compare them. Growth rates and preferences from Serenes Forest, IGN, Game8 and KeenGamer.</p>
-<p class="sub" style="margin:-10px 0 18px">Playing Fire Emblem: Radiant Dawn? Try the <a href="radiant-dawn.html">Radiant Dawn version</a> of this page. Playing Fire Emblem: Three Houses? Try the <a href="three-houses.html">Three Houses version</a>.</p>
+<nav class="gnav" aria-label="Games"><a href="index.html" aria-current="page">Fortune’s Weave</a><a href="radiant-dawn.html">Radiant Dawn</a><a href="three-houses.html">Three Houses</a></nav>
 <div class="bar">
 <div class="tabs"><button id="t-all" aria-pressed="true">All</button><button id="t-fav" aria-pressed="false">Favorites</button><button id="t-av" aria-pressed="false">Availability</button></div>
 <input id="q" type="search" placeholder="Search character" aria-label="Search character">

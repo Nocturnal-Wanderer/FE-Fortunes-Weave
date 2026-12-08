@@ -18,6 +18,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,sy
 main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
 h1{font:700 clamp(1.5rem,5vw,2.2rem)/1.15 Cinzel,Georgia,serif;margin:0 0 4px}
 a{color:var(--acc);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.gnav{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 18px}
+.gnav a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600}
+.gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .sub{color:var(--mut);margin:0 0 18px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
 .tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -81,11 +84,11 @@ textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
 <main>
 <h1>Radiant Dawn: Favorites</h1>
 <p class="sub">Pick your favorite characters and see when and how they join. Recruitment and growth rates from Serenes Forest.</p>
-<p class="sub" style="margin:-10px 0 18px">Playing Fire Emblem: Fortune’s Weave? Try the <a href="index.html">Fortune’s Weave version</a> of this page. Playing Fire Emblem: Three Houses? Try the <a href="three-houses.html">Three Houses version</a>.</p>
+<nav class="gnav" aria-label="Games"><a href="index.html">Fortune’s Weave</a><a href="radiant-dawn.html" aria-current="page">Radiant Dawn</a><a href="three-houses.html">Three Houses</a></nav>
 <div class="bar">
 <div class="tabs"><button id="t-all" aria-pressed="true">All</button><button id="t-fav" aria-pressed="false">Favorites</button><button id="t-av" aria-pressed="false">Availability</button></div>
 <input id="q" type="search" placeholder="Search character" aria-label="Search character">
-<select id="pf" aria-label="Filter by part"><option value="all">All parts</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option></select>
+<select id="pf" aria-label="Filter by part"><option value="allc">All characters</option><option value="all">All parts (grouped)</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option></select>
 <select id="sort" aria-label="Sort"></select>
 <button class="b p" id="add">Add character</button>
 <button class="b" id="io">Import and export</button>
@@ -218,17 +221,18 @@ function availHtml(list){
   return h}
 function groups(list,card){
   var h="";
+  if($("pf").value==="allc")return'<div class="grid">'+list.map(card).join("")+'</div>';
   [1,2,3,4].forEach(function(p){
     var l=list.filter(function(c){return c.part===String(p)});
     if(l.length)h+='<h2 class="gh">'+PT[p]+' <small>('+l.length+')</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
   return h}
 var part=1;
 $("sort").innerHTML='<option value="fav">Favorites first</option><option value="name">Sort by name</option>';
-$("pf").value="all";
+$("pf").value="allc";
 function render(){
   var q=$("q").value.toLowerCase(),sort=$("sort").value;
   var list=st.chars.filter(function(c){return (c.name+" "+(c.role||"")).toLowerCase().indexOf(q)>-1});
-  var pf=$("pf").value;if(pf!=="all")list=list.filter(function(c){return c.part===pf});
+  var pf=$("pf").value;if(pf!=="all"&&pf!=="allc")list=list.filter(function(c){return c.part===pf});
   if(view==="av"){$("out").innerHTML=availHtml(list);return}
   if(view==="fav")list=list.filter(function(c){return st.favs.indexOf(c.id)>-1});
   list.sort(function(a,b){if(sort==="fav"){var d=(st.favs.indexOf(b.id)>-1)-(st.favs.indexOf(a.id)>-1);return d||a.name.localeCompare(b.name)}return a.name.localeCompare(b.name)});
