@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fire Emblem: Radiant Dawn — favorite characters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eceae4;--card:#faf9f5;--ink:#2a2620;--mut:#6e675c;--line:#d8d2c4;--acc:#8a5a1e;--gold:#b07a22;--track:#e3ded2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120d;--card:#1f1c15;--ink:#efe9dc;--mut:#a89e8c;--line:#3a352a;--acc:#d9a55a;--gold:#e0a94a;--track:#2a261d}}
+:root[data-theme="dark"]{--bg:#14120d;--card:#1f1c15;--ink:#efe9dc;--mut:#a89e8c;--line:#3a352a;--acc:#d9a55a;--gold:#e0a94a;--track:#2a261d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 clamp(1.5rem,5vw,2.2rem)/1.15 Cinzel,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:#fff}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+input[type=search]{flex:1 1 150px;min-width:0}
+button.b{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:16px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:hidden}
+.card.fav{border-color:var(--gold)}
+.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer}
+.ini{font:700 4rem Cinzel,Georgia,serif;color:var(--mut);opacity:.6}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px auto;background:var(--track);color:var(--mut);font:700 1.3rem Cinzel,Georgia,serif;overflow:hidden}
+.top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+h3{font:700 1.15rem/1.2 Cinzel,Georgia,serif;margin:0}
+small{color:var(--mut)}
+.star{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}
+.star.on{color:var(--gold)}
+.card .b{margin-top:10px;width:100%}
+.ct{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ctb{display:flex;flex-wrap:wrap;gap:4px}
+.ctb button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--track);color:var(--mut);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.ctb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.ctc{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--ink)}
+.ctc span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.ctc>b:first-child{color:var(--acc)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;margin-top:2px}
+.gr div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line);padding:2px 0;font-size:.82rem}
+.gr div i{font-style:normal;color:var(--mut);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.gr div b{font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--mut)}
+th{font:700 .95rem Cinzel,Georgia,serif}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.l{display:block;font-size:.85rem;color:var(--mut)}
+.l input{width:100%}
+textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:24px 0}
+.gh{font:700 1.15rem Cinzel,Georgia,serif;margin:24px 0 10px}.gh small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--mut)}
+.jn{margin-top:10px;font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--line)}
+.jn b{color:var(--ink);font-weight:600}
+.ngp{font-size:.65rem;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--gold);border-radius:4px;padding:1px 5px;vertical-align:middle;margin-left:4px}
+.al{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.al li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.al li.fav{border-color:var(--gold)}
+.al .av{width:38px;height:38px;margin:0;font-size:1rem;flex:none}
+.al .nm{font-weight:600;display:block}.al .nt{display:block;font-size:.8rem;color:var(--mut)}
+.al .st{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Radiant Dawn: Favorites</h1>
+<p class="sub">Pick your favorite characters and see when and how they join. Recruitment and growth rates from Serenes Forest.</p>
+<div class="bar">
+<div class="tabs"><button id="t-all" aria-pressed="true">All</button><button id="t-fav" aria-pressed="false">Favorites</button><button id="t-av" aria-pressed="false">Availability</button></div>
+<input id="q" type="search" placeholder="Search character" aria-label="Search character">
+<select id="pf" aria-label="Filter by part"><option value="all">All parts</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option></select>
+<select id="sort" aria-label="Sort"></select>
+<button class="b p" id="add">Add character</button>
+<button class="b" id="io">Import and export</button>
+</div>
+<div id="warn" class="note" hidden>Saving to your browser failed; storage is probably full. Make a backup via Import and export.</div>
+<div id="out"></div>
+</main>
+
+<dialog id="ed">
+<h3 id="ed-t">Character</h3>
+<label class="l" style="margin-top:10px">Name<input id="e-name"></label>
+<label class="l" style="margin-top:8px">Class<input id="e-role"></label>
+<label class="l" style="margin-top:8px">Part<select id="e-play" style="width:100%"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="">Unknown</option></select></label>
+<div class="act"><button class="b" id="e-del">Delete</button><button class="b" id="e-x">Cancel</button><button class="b p" id="e-ok">Save</button></div>
+</dialog>
+
+<dialog id="io-d">
+<h3>Import and export</h3>
+<p class="sub" style="margin:6px 0">Copy this JSON as a backup, or paste your own list and press Import.</p>
+<textarea id="io-t" spellcheck="false"></textarea>
+<p id="io-m" class="sub" style="margin:6px 0"></p>
+<div class="act"><button class="b" id="io-x">Close</button><button class="b p" id="io-ok">Import</button></div>
+</dialog>
+
+<script>
+var S=[["hp","HP"],["str","Str"],["mag","Mag"],["skl","Skl"],["spd","Spd"],["lck","Lck"],["def","Def"],["res","Res"]];
+var KEY="rd-fav-v1",st=null,view="all",editId=null;
+var $=function(i){return document.getElementById(i)};
+function seed(){return{chars:["Micaiah","Ike","Elincia","Sanaki"].map(function(n,i){return{id:"c"+i,name:n,role:"",part:String(i+1)}}),favs:[]}}
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.chars)||!Array.isArray(st.favs))st=seed();
+
+/* name, class, part, chapter sort key, chapter label, recruit note ("" = joins at the start of the chapter) */
+var CH=[
+["Micaiah","Light Mage",1,0,"Prologue",""],["Edward","Myrmidon",1,0,"Prologue",""],
+["Leonardo","Archer",1,0,"Prologue","Automatically from turn 4"],
+["Nolan","Fighter",1,1,"Ch 1",""],["Laura","Priest",1,2,"Ch 2",""],
+["Sothe","Rogue",1,2,"Ch 2","Automatically from turn 2"],
+["Ilyana","Thunder Mage",1,3,"Ch 3",""],["Aran","Soldier",1,3,"Ch 3","Talk with Laura"],
+["Meg","Armor Sword",1,4,"Ch 4","From a base conversation"],
+["Volug","Wolf",1,5,"Ch 5",""],
+["Jill","Dracoknight",1,6,"Ch 6",""],["Tauroneo","Lance General",1,6,"Ch 6",""],["Zihark","Swordmaster",1,6,"Ch 6",""],
+["Fiona","Lance Knight",1,7,"Ch 7","Automatically if she survived Part 1, Ch 6-2"],
+["Tormod","Fire Sage",1,7,"Ch 7","Talk with Sothe"],
+["Muarim","Tiger",1,7,"Ch 7","Automatically when Tormod is recruited"],
+["Vika","Raven",1,7,"Ch 7","Automatically when Tormod is recruited"],
+["Nailah","Wolf Queen",1,8,"Ch 8",""],["Rafiel","Heron",1,8,"Ch 8",""],
+["Black Knight","Black Knight",1,9,"Ch 9",""],
+["Elincia","Queen",2,0,"Prologue",""],["Marcia","Falcon Knight",2,0,"Prologue",""],
+["Leanne","Heron",2,0,"Prologue",""],["Nealuchi","Raven",2,0,"Prologue",""],
+["Haar","Dragonmaster",2,0,"Prologue","Talk with Marcia"],
+["Brom","Axe General",2,1,"Ch 1",""],["Nephenee","Halberdier",2,1,"Ch 1",""],
+["Heather","Rogue",2,1,"Ch 1","Talk with Brom or Nephenee"],
+["Lucia","Swordmaster",2,2,"Ch 2",""],["Mordecai","Tiger",2,2,"Ch 2",""],["Lethe","Cat",2,2,"Ch 2",""],
+["Geoffrey","Lance Paladin",2,3,"Ch 3",""],["Kieran","Axe Paladin",2,3,"Ch 3",""],
+["Astrid","Bow Paladin",2,3,"Ch 3",""],["Makalov","Blade Paladin",2,3,"Ch 3",""],
+["Danved","Halberdier",2,3,"Ch 3","From a base conversation"],
+["Calill","Fire Sage",2,99,"Final","From a base conversation"],
+["Ike","Hero",3,0,"Prologue",""],["Titania","Axe Paladin",3,0,"Prologue",""],
+["Soren","Wind Sage",3,0,"Prologue",""],["Mist","Cleric",3,0,"Prologue",""],
+["Rolf","Sniper",3,0,"Prologue",""],["Boyd","Warrior",3,0,"Prologue",""],
+["Oscar","Lance Paladin",3,0,"Prologue",""],["Shinon","Sniper",3,0,"Prologue",""],
+["Gatrie","Lance General",3,0,"Prologue",""],["Rhys","Bishop",3,0,"Prologue",""],
+["Mia","Swordmaster",3,0,"Prologue",""],
+["Ranulf","Cat",3,4,"Ch 4",""],["Kyza","Tiger",3,4,"Ch 4",""],["Lyre","Cat",3,4,"Ch 4",""],
+["Reyson","Heron",3,5,"Ch 5",""],
+["Janaff","Hawk",3,7,"Ch 7","Talk with Ike or Reyson (Ulki joins too), otherwise automatically in Ch 8"],
+["Ulki","Hawk",3,7,"Ch 7","Talk with Ike or Reyson (Janaff joins too), otherwise automatically in Ch 8"],
+["Sigrun","Falcon Knight",3,11,"Ch 11",""],["Tanith","Falcon Knight",3,11,"Ch 11",""],
+["Skrimir","Lion",4,0,"Prologue",""],["Naesala","Raven King",4,0,"Prologue",""],
+["Sanaki","Empress",4,0,"Prologue",""],
+["Tibarn","Hawk King",4,2,"Ch 2",""],
+["Pelleas","Dark Sage",4,2,"Ch 2","2nd playthrough onwards: automatically from turn 2 if you spared him in Part 3, Ch 13|ngp"],
+["Stefan","Trueblade",4,3,"Ch 3","Move Micaiah (or Lethe or Mordecai with data transfer) onto the tile 1 left and 12 up from the bottom-right tile"],
+["Oliver","Saint",4,4,"Ch 4","Let him talk to Rafiel"],
+["Bastian","Arch Sage",4,5,"Ch 5",""],
+["Volke","Assassin",4,5,"Ch 5","Pay him 3000 G with Bastian or Elincia"],
+["Caineghis","Lion King",4,99,"Final F-1",""],["Giffca","Lion",4,99,"Final F-1",""],
+["Kurthnaga","Dragon Prince",4,99,"Final F-1",""],["Ena","Red Dragon",4,99,"Final F-1",""],
+["Renning","Gold Knight",4,99,"Final F-1","From a base conversation"],
+["Nasir","White Dragon",4,99,"Final F-4","Automatically if he survived Part 4, Final-3"],
+["Gareth","Red Dragon",4,99,"Final F-4","Automatically if he survived Part 4, Final-3"],
+["Lehran","Chancellor",4,99,"Final F-5","2nd playthrough onwards: automatically if you viewed Ike's memory scene in Part 4, Final-2 (deploy the Black Knight in Part 1 Final, then make Ike fight him in Part 3, Ch 7 and let him survive)|ngp"]
+];
+var PT={1:"Part 1: Silver-Haired Maiden",2:"Part 2: Of Countries and Kings",3:"Part 3: Intersecting Vows",4:"Part 4: Gods and Men"};
+var D={};CH.forEach(function(r){D[norm(r[0])]=r});
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));$("warn").hidden=true}catch(e){$("warn").hidden=false}}
+if(!st.r1){CH.forEach(function(r){var k=norm(r[0]);if(!st.chars.some(function(c){return norm(c.name)===k}))st.chars.push({id:"r"+k,name:r[0],role:r[1],part:String(r[2])})});st.r1=1;save()}
+var GR={micaiah:[40,15,80,40,35,80,20,90],edward:[85,60,5,65,60,50,35,20],leonardo:[60,40,15,75,35,65,35,55],nolan:[60,45,20,70,60,60,35,40],laura:[45,20,70,70,70,50,20,35],sothe:[30,60,20,80,45,65,20,30],ilyana:[55,45,50,60,30,40,30,50],aran:[50,75,10,75,35,35,70,25],meg:[60,35,15,40,65,75,35,50],volug:[95,25,15,35,40,90,15,10],tauroneo:[55,40,5,65,50,20,45,50],jill:[50,45,15,45,65,60,35,45],zihark:[55,35,10,75,70,40,25,35],fiona:[45,40,15,40,60,55,55,50],tormod:[50,55,40,45,55,25,35,45],muarim:[60,55,5,45,20,55,35,30],vika:[60,25,50,60,60,65,15,65],nailah:[60,30,15,20,20,45,30,30],rafiel:[60,0,40,10,20,60,10,50],blackknight:[0,0,0,0,0,0,0,0],elincia:[45,65,40,50,70,60,20,35],marcia:[70,30,20,40,65,50,35,35],nealuchi:[55,35,10,40,40,80,40,25],leanne:[60,0,40,10,20,80,10,40],haar:[30,70,5,70,30,45,65,20],brom:[80,40,5,40,30,70,60,25],nephenee:[45,35,15,70,65,40,35,45],heather:[40,25,20,50,70,75,30,40],lucia:[50,25,20,70,60,30,15,50],lethe:[85,35,5,30,50,45,35,20],mordecai:[90,35,10,25,15,80,45,15],geoffrey:[60,50,10,60,35,30,30,55],kieran:[75,60,15,40,30,30,60,25],astrid:[55,40,20,45,40,70,30,50],makalov:[55,40,15,40,75,45,50,25],danved:[75,40,20,30,45,60,45,25],calill:[35,25,45,60,55,55,15,50],ike:[65,55,10,60,35,30,40,15],titania:[60,60,15,55,50,40,20,30],soren:[40,25,80,60,35,35,25,70],mist:[40,25,45,55,50,70,25,40],rolf:[85,75,10,45,45,35,35,20],boyd:[80,65,5,45,45,40,50,10],oscar:[50,35,20,65,60,55,30,20],shinon:[50,40,15,70,65,30,45,20],gatrie:[50,60,5,45,60,30,60,35],rhys:[40,25,65,35,35,60,20,75],mia:[70,45,15,60,65,35,40,25],ranulf:[70,30,15,40,35,55,15,10],kyza:[85,40,5,45,35,50,40,15],lyre:[50,35,10,65,70,50,20,30],reyson:[65,5,30,20,20,60,20,20],janaff:[55,40,15,45,25,50,35,10],ulki:[65,25,30,25,40,35,30,25],sigrun:[40,45,10,70,25,70,10,50],tanith:[35,55,15,75,40,35,40,30],sanaki:[70,40,60,60,35,55,30,50],skrimir:[90,35,5,35,25,20,50,5],tibarn:[75,40,5,10,20,40,40,20],naesala:[40,45,15,30,45,55,15,35],pelleas:[35,25,55,45,60,40,30,45],stefan:[55,50,20,60,60,15,40,50],oliver:[65,55,35,35,45,30,30,20],bastian:[25,20,30,70,40,40,25,50],volke:[50,50,5,60,65,20,45,15],kurthnaga:[95,45,15,20,35,60,25,40],ena:[50,20,50,40,40,35,15,50],caineghis:[50,40,10,40,20,40,30,10],giffca:[40,35,10,35,50,25,30,15],renning:[40,60,10,50,40,10,70,20],gareth:[90,40,5,30,10,65,30,25],nasir:[70,15,45,35,20,45,15,40],lehran:[0,0,0,0,0,0,0,0]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function escLead(s){s=String(s==null?"":s);var i=s.indexOf(":");return i<0?esc(s):"<b>"+esc(s.slice(0,i+1))+"</b>"+esc(s.slice(i+1))}
+function chRec(c){var d=D[norm(c.name)];return d?d[5]:""}
+function chLbl(c){var d=D[norm(c.name)];return d?"Part "+d[2]+" \u00b7 "+d[4]:""}
+function isNgp(c){var d=D[norm(c.name)];return!!d&&d[5].indexOf("|ngp")>-1}
+function ctHtml(c){var k=norm(c.name),t=[];
+  if(GR[k])t.push(["Growth",'<span>Growth rates (%)</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'</b></div>'}).join("")+'</div>']);
+  var rc=chRec(c);
+  if(rc)t.push(["Recruitment",'<span>How to recruit</span>'+escLead(rc.replace("|ngp",""))]);
+  else t.push(["Recruitment",'<span>How to recruit</span>Joins automatically at the start of '+esc(chLbl(c)||"their chapter")+"."]);
+  return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
+function av(c){return'<span class="av">'+esc(c.name.charAt(0))+'</span>'}
+function item(c,n){var f=st.favs.indexOf(c.id)>-1,rc=chRec(c);
+  return'<li'+(f?' class="fav"':'')+'>'+av(c)+'<span><span class="nm">'+(f?'★ ':'')+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</span><span class="nt">'+esc(c.role||"")+(rc?'. '+esc(rc.replace("|ngp","")):"")+'</span></span>'+(n?'<span class="st">'+n+'</span>':'')+'</li>'}
+function availHtml(list){
+  var p=+part,h='<div class="tabs" style="width:max-content;max-width:100%;overflow-x:auto;margin-bottom:12px">'+[1,2,3,4].map(function(i){return'<button data-pt="'+i+'" aria-pressed="'+(i===p)+'">Part '+i+'</button>'}).join("")+'</div>'+
+    '<p class="sub">Every character in Radiant Dawn joins at a fixed story point. "Available" means they have joined by the selected part; in Part 3 the armies split, so some Part 1 and 2 characters are absent there.</p>';
+  var G={},no=[];
+  list.forEach(function(c){var d=D[norm(c.name)];if(!d)return;
+    if(d[2]<p)put("p"+d[2],c);
+    else if(d[2]===p)put("j"+("0"+d[3]).slice(-2),c);
+    else no.push(c);
+    function put(k,cc){(G[k]=G[k]||[]).push(cc)}});
+  var keys=Object.keys(G).sort();
+  keys.forEach(function(k){
+    var grp=G[k].slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    var sub="";
+    if(k.charAt(0)==="j"){
+      var d0=G[k][0];d0=D[norm(d0.name)];
+      sub=' <small>('+esc(d0[4])+')</small>'}
+    var title=k.charAt(0)==="p"?"Available since "+PT[+k.slice(1)].split(":")[0]:"Joins in "+PT[p].split(":")[0];
+    h+='<h2 class="gh">'+title+sub+' <small>('+grp.length+')</small></h2><ul class="al">'+grp.map(function(c){return item(c,"")}).join("")+'</ul>'});
+  if(no.length)h+='<h2 class="gh">Joins later <small>('+no.length+')</small></h2><p class="sub">'+no.map(function(c){return esc(c.name)}).join(", ")+'</p>';
+  if(!list.length)h+='<p class="empty">No characters found.</p>';
+  return h}
+function groups(list,card){
+  var h="";
+  [1,2,3,4].forEach(function(p){
+    var l=list.filter(function(c){return c.part===String(p)});
+    if(l.length)h+='<h2 class="gh">'+PT[p]+' <small>('+l.length+')</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
+  return h}
+var part=1;
+$("sort").innerHTML='<option value="fav">Favorites first</option><option value="name">Sort by name</option>';
+$("pf").value="all";
+function render(){
+  var q=$("q").value.toLowerCase(),sort=$("sort").value;
+  var list=st.chars.filter(function(c){return (c.name+" "+(c.role||"")).toLowerCase().indexOf(q)>-1});
+  var pf=$("pf").value;if(pf!=="all")list=list.filter(function(c){return c.part===pf});
+  if(view==="av"){$("out").innerHTML=availHtml(list);return}
+  if(view==="fav")list=list.filter(function(c){return st.favs.indexOf(c.id)>-1});
+  list.sort(function(a,b){if(sort==="fav"){var d=(st.favs.indexOf(b.id)>-1)-(st.favs.indexOf(a.id)>-1);return d||a.name.localeCompare(b.name)}return a.name.localeCompare(b.name)});
+  var h="";
+  if(!list.length){h='<p class="empty">'+(view==="fav"?"You have no favorites yet. Click the star on a character to pick one.":"No characters found.")+'</p>'}
+  else if(view==="fav"){
+    h='<div class="tw"><table><thead><tr><th></th>'+list.map(function(c){return'<th>'+av(c)+esc(c.name)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Class</td>'+list.map(function(c){return'<td>'+esc(c.role||"–")+'</td>'}).join("")+'</tr><tr><td>Joins</td>'+list.map(function(c){return'<td>'+esc(chLbl(c)||"–")+'</td>'}).join("")+'</tr>';
+    if(list.some(function(c){return GR[norm(c.name)]}))h+='<tr><td>Growth total</td>'+list.map(function(c){var g=GR[norm(c.name)];return'<td>'+(g?g.reduce(function(a,b){return a+b},0):'–')+'</td>'}).join("")+'</tr>';
+    h+='</tbody></table></div>';
+  } else {
+    var card=function(c){
+      var f=st.favs.indexOf(c.id)>-1;
+      return'<article class="card'+(f?' fav':'')+'"><div class="ph"><span class="ini">'+esc(c.name.charAt(0))+'</span></div><div class="top"><div><h3>'+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</h3><small>'+esc(c.role||"")+'</small></div>'+
+      '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'★':'☆')+'</button></div>'+
+      '<p class="jn"><b>'+esc(chLbl(c)||"")+'</b>'+(chRec(c)?'<br>'+esc(chRec(c).replace("|ngp","")):'')+'</p>'+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
+    h=groups(list,card);
+  }
+  $("out").innerHTML=h;
+}
+function openEdit(id){
+  editId=id;var c=id?st.chars.filter(function(x){return x.id===id})[0]:{name:"",role:""};
+  $("ed-t").textContent=id?"Edit character":"New character";
+  $("e-name").value=c.name;$("e-role").value=c.role||"";$("e-play").value=c.part||"";
+  $("e-del").style.display=id?"":"none";$("e-del").textContent="Delete";
+  $("ed").showModal();
+}
+$("e-ok").onclick=function(){
+  var name=$("e-name").value.trim();if(!name){$("e-name").focus();return}
+  if(editId){var c=st.chars.filter(function(x){return x.id===editId})[0];c.name=name;c.role=$("e-role").value.trim();c.part=$("e-play").value||undefined}
+  else st.chars.push({id:"c"+Date.now(),name:name,role:$("e-role").value.trim(),part:$("e-play").value||undefined});
+  save();$("ed").close();render();
+};
+$("e-x").onclick=function(){$("ed").close()};
+$("e-del").onclick=function(){
+  if($("e-del").textContent!=="Are you sure?"){$("e-del").textContent="Are you sure?";return}
+  st.chars=st.chars.filter(function(x){return x.id!==editId});st.favs=st.favs.filter(function(x){return x!==editId});
+  save();$("ed").close();render();
+};
+$("add").onclick=function(){openEdit(null)};
+$("io").onclick=function(){$("io-t").value=JSON.stringify(st,null,1);$("io-m").textContent="";$("io-d").showModal()};
+$("io-x").onclick=function(){$("io-d").close()};
+$("io-ok").onclick=function(){
+  try{var d=JSON.parse($("io-t").value);
+    if(!Array.isArray(d.chars))throw 0;
+    d.chars=d.chars.filter(function(c){return c&&c.name}).map(function(c,i){return{id:String(c.id||"i"+i),name:String(c.name),role:String(c.role||""),part:c.part?String(c.part):undefined}});
+    d.favs=Array.isArray(d.favs)?d.favs.map(String):[];
+    st=d;save();render();$("io-d").close();
+  }catch(e){$("io-m").textContent="This is not a valid list. It must contain an object with a chars array."}
+};
+document.addEventListener("click",function(e){
+  var tb=e.target.closest("[data-cti]");
+  if(tb){var w=tb.closest(".ct"),i=+tb.dataset.cti;
+    [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
+    [].slice.call(w.querySelectorAll(".ctb button")).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+    return}
+  var f=e.target.closest("[data-fav]"),ed=e.target.closest("[data-edit]");
+  if(f){var id=f.dataset.fav,ix=st.favs.indexOf(id);if(ix>-1)st.favs.splice(ix,1);else st.favs.push(id);save();render()}
+  if(ed)openEdit(ed.dataset.edit);
+});
+function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fav").setAttribute("aria-pressed",v==="fav");$("t-av").setAttribute("aria-pressed",v==="av");render()}
+$("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-pt]");if(b){part=+b.dataset.pt;render()}});
+$("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
+render();
+</script>
+</body>
+</html>
