@@ -29,6 +29,6 @@ Voorbeelden:
 - `Radiant-Dawn_characters_Micaiah.png`
 - `Radiant-Dawn_characters_Black-Knight.png` (spaties worden een streepje)
 
-De meegeleverde Radiant Dawn-portretten komen van fireemblemwiki.org
-(© Nintendo / Intelligent Systems). Zelf geüploade afbeeldingen gaan ook
-hier vóór de bestanden uit deze map.
+De meegeleverde Radiant Dawn-afbeeldingen zijn de officiële karakterkunst
+van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki).
+Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
