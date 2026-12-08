@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fire Emblem Engage — favorite characters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e7ecef;--card:#f7fafb;--ink:#1d2a33;--mut:#5c707c;--line:#ccd9df;--acc:#2f5a8f;--gold:#b07a22;--track:#dbe6ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1620;--card:#16222e;--ink:#e6eef4;--mut:#92a7b5;--line:#2b3d4c;--acc:#7fa8d9;--gold:#e0a94a;--track:#1e2e3c}}
+:root[data-theme="dark"]{--bg:#0e1620;--card:#16222e;--ink:#e6eef4;--mut:#92a7b5;--line:#2b3d4c;--acc:#7fa8d9;--gold:#e0a94a;--track:#1e2e3c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 clamp(1.5rem,5vw,2.2rem)/1.15 Cinzel,Georgia,serif;margin:0 0 4px}
+a{color:var(--acc);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.gnav{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 18px}
+.gnav a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600}
+.gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sub{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:#fff}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+input[type=search]{flex:1 1 150px;min-width:0}
+button.b{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:16px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:hidden}
+.card.fav{border-color:var(--gold)}
+.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ini{font:700 4rem Cinzel,Georgia,serif;color:var(--mut);opacity:.6}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;margin:0 0 6px auto;background:var(--track);color:var(--mut);font:700 1.3rem Cinzel,Georgia,serif;overflow:hidden}
+.top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+h3{font:700 1.15rem/1.2 Cinzel,Georgia,serif;margin:0}
+small{color:var(--mut)}
+.star{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}
+.star.on{color:var(--gold)}
+.card .b{margin-top:10px;width:100%}
+.ct{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ctb{display:flex;flex-wrap:wrap;gap:4px}
+.ctb button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--track);color:var(--mut);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.ctb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.ctc{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--ink)}
+.ctc span{display:block;color:var(--mut);font-size:.75rem;font-weight:600;margin-bottom:4px}
+.ctc>b:first-child{color:var(--acc)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;margin-top:2px}
+.gr div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line);padding:2px 0;font-size:.82rem}
+.gr div i{font-style:normal;color:var(--mut);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.gr div b{font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--mut)}
+th{font:700 .95rem Cinzel,Georgia,serif}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.l{display:block;font-size:.85rem;color:var(--mut)}
+.l input{width:100%}
+textarea{height:200px;width:100%;font:12px/1.4 ui-monospace,monospace}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:24px 0}
+.gh{font:700 1.15rem Cinzel,Georgia,serif;margin:24px 0 10px}.gh small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--mut)}
+.jn{margin-top:10px;font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--line)}
+.jn b{color:var(--ink);font-weight:600}
+.al{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.al li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.al li.fav{border-color:var(--gold)}
+.al .av{width:38px;height:38px;margin:0;font-size:1rem;flex:none}
+.al .nm{font-weight:600;display:block}.al .nt{display:block;font-size:.8rem;color:var(--mut)}
+.al .st{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Engage: Favorites</h1>
+<p class="sub">Pick your favorite characters and see when and how they join. Recruitment and growth rates from Serenes Forest, backgrounds from Fire Emblem Wiki.</p>
+<nav class="gnav" aria-label="Games"><a href="index.html">Fortune’s Weave</a><a href="radiant-dawn.html">Radiant Dawn</a><a href="three-houses.html">Three Houses</a><a href="engage.html" aria-current="page">Engage</a></nav>
+<div class="bar">
+<div class="tabs"><button id="t-all" aria-pressed="true">All</button><button id="t-fav" aria-pressed="false">Favorites</button><button id="t-av" aria-pressed="false">Availability</button></div>
+<input id="q" type="search" placeholder="Search character" aria-label="Search character">
+<select id="pf" aria-label="Filter by kingdom"><option value="allc">All characters</option><option value="all">All kingdoms (grouped)</option><option value="LY">Lythos</option><option value="FI">Firene</option><option value="BR">Brodia</option><option value="SO">Solm</option><option value="EL">Elusia</option><option value="OT">Other</option><option value="FX">Fell Xenologue (DLC)</option></select>
+<select id="sort" aria-label="Sort"></select>
+<button class="b p" id="add">Add character</button>
+<button class="b" id="io">Import and export</button>
+</div>
+<div id="warn" class="note" hidden>Saving to your browser failed; storage is probably full. Make a backup via Import and export.</div>
+<div id="out"></div>
+</main>
+
+<dialog id="ed">
+<h3 id="ed-t">Character</h3>
+<label class="l" style="margin-top:10px">Name<input id="e-name"></label>
+<label class="l" style="margin-top:8px">Class<input id="e-role"></label>
+<label class="l" style="margin-top:8px">Kingdom<select id="e-play" style="width:100%"><option value="LY">Lythos</option><option value="FI">Firene</option><option value="BR">Brodia</option><option value="SO">Solm</option><option value="EL">Elusia</option><option value="OT">Other</option><option value="FX">Fell Xenologue (DLC)</option><option value="">Unknown</option></select></label>
+<div class="act"><button class="b" id="e-del">Delete</button><button class="b" id="e-x">Cancel</button><button class="b p" id="e-ok">Save</button></div>
+</dialog>
+
+<dialog id="io-d">
+<h3>Import and export</h3>
+<p class="sub" style="margin:6px 0">Copy this JSON as a backup, or paste your own list and press Import.</p>
+<textarea id="io-t" spellcheck="false"></textarea>
+<p id="io-m" class="sub" style="margin:6px 0"></p>
+<div class="act"><button class="b" id="io-x">Close</button><button class="b p" id="io-ok">Import</button></div>
+</dialog>
+
+<script>
+var S=[["hp","HP"],["str","Str"],["mag","Mag"],["dex","Dex"],["spd","Spd"],["def","Def"],["res","Res"],["lck","Lck"],["bld","Bld"]];
+var KEY="eng-fav-v1",st=null,view="all",editId=null;
+var $=function(i){return document.getElementById(i)};
+function seed(){return{chars:["Alear","Alfred","Diamant","Timerra"].map(function(n){return{id:"r"+norm(n),name:n,role:"",house:""}}),favs:[]}}
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.chars)||!Array.isArray(st.favs))st=seed();
+
+/* name, class, house, join sort key, join label, recruit note */
+var CH=[
+["Alear","Dragon Child","LY","p00","Prologue","The protagonist. Playable from the very start"],
+["Vander","Paladin","LY","c01","Chapter 1","At the start of battle"],
+["Clanne","Mage","LY","c02","Chapter 2","At the start of battle"],
+["Framme","Martial Monk","LY","c02","Chapter 2","At the start of battle"],
+["Alfred","Noble","FI","c03","Chapter 3","When Turn 2 starts"],
+["Etie","Archer","FI","c03","Chapter 3","When Turn 2 starts"],
+["Boucheron","Axe Fighter","FI","c03","Chapter 3","When Turn 2 starts"],
+["Céline","Noble","FI","c04","Chapter 4","At the start of battle"],
+["Chloé","Lance Flier","FI","c04","Chapter 4","At the start of battle"],
+["Louis","Lance Armor","FI","c04","Chapter 4","At the start of battle"],
+["Yunaka","Thief","BR","c06","Chapter 6","At the start of battle"],
+["Alcryst","Lord","BR","c07","Chapter 7","At the start of battle"],
+["Citrinne","Mage","BR","c07","Chapter 7","At the start of battle"],
+["Lapis","Sword Fighter","BR","c07","Chapter 7","At the start of battle"],
+["Diamant","Lord","BR","c08","Chapter 8","At the start of battle"],
+["Amber","Lance Cavalier","BR","c08","Chapter 8","At the start of battle"],
+["Jade","Axe Armor","BR","c09","Chapter 9","Talk with Alear or Diamant, or survive the chapter"],
+["Ivy","Wing Tamer","EL","c11","Chapter 11","The turn after an ally reaches 6 squares from the end"],
+["Kagetsu","Swordmaster","EL","c11","Chapter 11","The turn after an ally reaches 6 squares from the end"],
+["Zelkov","Thief","EL","c11","Chapter 11","The turn after an ally reaches 6 squares from the end"],
+["Fogado","Sentinel","SO","c12","Chapter 12","At the start of battle"],
+["Pandreo","High Priest","SO","c12","Chapter 12","At the start of battle"],
+["Bunet","Great Knight","SO","c12","Chapter 12","At the start of battle"],
+["Timerra","Sentinel","SO","c13","Chapter 13","At the start of battle"],
+["Panette","Berserker","SO","c13","Chapter 13","At the start of battle"],
+["Merrin","Wolf Knight","SO","c13","Chapter 13","At the start of battle"],
+["Hortensia","Wing Tamer","EL","c14","Chapter 14","Joins at the end of the chapter"],
+["Seadall","Dancer","SO","c15","Chapter 15","Talk with Alear"],
+["Rosado","Wyvern Knight","EL","c16","Chapter 16","At the start of battle"],
+["Goldmary","Hero","EL","c16","Chapter 16","At the start of battle"],
+["Lindon","Sage","EL","c18","Chapter 18","Talk with Alear, Ivy or Hortensia"],
+["Saphir","Warrior","BR","c19","Chapter 19","Talk with Alear, Diamant or Alcryst, or survive"],
+["Mauvier","Royal Knight","FI","c21","Chapter 21","At the start of battle"],
+["Veyle","Fell Child","OT","c22","Chapter 22","At the start of battle"],
+["Jean","Martial Monk","FI","x01","Paralogue 1","Talk with Alear, or survive"],
+["Anna","Axe Fighter","EL","x02","Paralogue 2","Talk with Alear, or survive"],
+["Nel","Fell Child","FX","fx","Fell Xenologue (DLC)","Playable only in the Fell Xenologue DLC side story; joins at its start"],
+["Rafal","Fell Child","FX","fx","Fell Xenologue (DLC)","Playable only in the Fell Xenologue DLC side story; joins at its start"],
+["Zelestia","Melusine","FX","fx","Fell Xenologue (DLC)","Playable only in the Fell Xenologue DLC side story; joins during it"],
+["Gregory","Sage","FX","fx","Fell Xenologue (DLC)","Playable only in the Fell Xenologue DLC side story; joins during it"],
+["Madeline","General","FX","fx","Fell Xenologue (DLC)","Playable only in the Fell Xenologue DLC side story; joins during it"]
+];
+/* background stories, keyed by normalized name */
+var BIO={
+"alcryst":"Alcryst was born second prince of Brodia, son of King Morion and younger brother of Diamant. He was forced into a strict training regiment by his father, and, due to his large age gap with Diamant, was frequently compared and seen as inferior to his older brother, leading to his self-deprecating personality. In addition to Diamant, he was also raised alongside his cousin Citrinne, who later volunteered to become his retainer.",
+"alear":"1,000 years before the events of Engage, Alear, a divine dragon, fell into a deep slumber after the defeat of the Fell Dragon. They wake up after 1,000 years to find the seal on the Fell Dragon weakening, with its reawakening imminent. Alear has amnesia. As revealed throughout the events of the game, Alear was once a Fell Dragon, and one of Sombron's many children. They were forced to fight for their father in the 1,000 year war.",
+"alfred":"Alfred is the eldest prince of Firene, as well as the older brother of Princess Céline and son of Queen Ève. As a child, he suffered from an unnamed illness that has since passed its worst, but he still experiences the effects. While the Divine Dragon was asleep, Alfred would visit the Somniel, considering himself to be a close friend of them. At some unspecified point in time, Alfred received two retainers, Boucheron and Etie.",
+"amber":"Amber is a palace soldier of Brodia and a retainer of Prince Diamant. The ever-cheerful country boy left his parents' farm behind to chase his dream of knighthood, and he approaches everything with boundless energy.",
+"anna":"This Anna is considerably younger than the merchant sisters seen in earlier games. Like her kin she has a keen eye for profit, and she can be recruited in her paralogue, Mysterious Merchant, after which she fights for the Divine Dragon's army.",
+"boucheron":"Prince Alfred's retainer. A tender-hearted man whose powerful build comes naturally.",
+"bunet":"A member of the Sentinels, and a chef with incredibly refined senses of taste and smell.",
+"chlo":"Chloé was born the daughter of a Firenese marquis from a seaside town. Due to her noble status, as well as her older brother being set to inherit the family name before her, she grew up being raised to marry well and devote herself to her partner's family. Because of her controlled upbringing limiting her freedom, she developed the desire to live an exciting, extraordinary, and liberated life.",
+"citrinne":"Citrinne is palace soldier of Brodia and is a retainer of Prince Alcryst. She is a noble, and is a cousin to Alcryst and Diamant. Since she became a retainer through family connections and not through skill, she finds herself concerned over her ability to protect and serve Alcryst.",
+"clanne":"Clanne is one of the 33rd Stewards of the Alear alongside his younger twin sister Framme. The two were born and raised in Lythos as part of a religious family. He and Framme frequently visited the Somniel when they were young, and were eventually chosen as stewards for their devotion. They apprenticed under their predecessor, the 32nd Steward and their distant relative, Vander.",
+"cline":"The princess of Firene. Despite her gentle demeanor, she has an iron will when her people must be protected.",
+"diamant":"Diamant is the eldest prince of Brodia, born to King Morion and his unnamed queen. He is the significantly older brother of Alcryst, and cousin to Citrinne, through her father the Grand Duke. Being heir to the throne, Diamant received a well-rounded education, and was personally trained in martial arts by Morion from a young age. He was often told his ascension to the throne would be predicated on the death of his predecessor: his father.",
+"etie":"Etie is a castle knight of Firene and a member of the nobility. She is a fierce archer who constantly trains to become stronger, and she adores anything sweet as her secret guilty pleasure.",
+"fogado":"A freewheeling, optimistic young Sentinel. He's easygoing, but there's something mysterious about him.",
+"framme":"Framme is a 33rd generation Steward of the Dragon along with her older twin brother Clanne, tasked with watching over Alear in their slumber.",
+"goldmary":"Princess Hortensia's retainer. She seems demure on the surface, but is conceited to the core.",
+"gregory":"Gregory is from another version of Elyos. He was raised in an Elusian Church which was part of the cult worshiping the Fell Dragon, and feigned loyalty to it and its teachings up until his ruse was discovered and was forced to flee. Sometime after his escape, he met Zelestia and saved her from an ambush. Afterwards, he joined the Four Winds and started serving Nel and Nil along with fellow Winds Zelestia, Mauvier, and Madeline.",
+"hortensia":"A mischievous, spoiled princess of Elusia. She is nonetheless devoted to her family and friends.",
+"ivy":"The mysterious, melancholy crown princess of Elusia. She never relaxes her icy royal decorum.",
+"jade":"Jade is a palace soldier of Brodia, and is a retainer of Diamant. Growing up in a mining town, Jade earned the nickname \"Iron Wall\" from guarding the local mine. She would later win a tournament allowing her to become Diamant's retainer.",
+"jean":"Jean is a Firenese boy who grew up at his father's clinic in a tea-farming village. His mother works in a tea shop, while his older sister is a doctor in Firene. Following his defense of his father's clinic with the help of the Divine Dragon's army, Jean joined them as a doctor in training.",
+"kagetsu":"Kagetsu was born to a high-ranking noble family in Pale Sands, a desert region in Solm's northeastern frontier, alongside two younger siblings. From birth, he possessed precognitive abilities inherited from his mother, a priestess, though he was unable to foresee anything of importance. Growing up, he became a capable swordfighter like his father before him, eventually becoming undefeated amongst his peers.",
+"lapis":"Lapis was born in a rural Brodian village of yam farmers, growing up in poverty due to the barren lands of the family farm. Due to her family's lack of resources, she learned how to scavenge food and material from a young age, as well as how to use these materials to craft all sorts of things.",
+"lindon":"Lindon was born in an Elusian village near the Tower of Wisdom, a library. Hoping to help bring an end to the war waging between Elusia and Brodia at the time, he attended Elusia's national academy as a student of magic, proving himself a promising scholar and a top-scoring student in his class.",
+"louis":"Louis was born as a Firenese commoner in a town known for its grapes, and the eldest of four brothers. When he was still young, his mother died prematurely, devastating Louis and leaving his family without a parental figure in their household, as his father worked to provide for the family. Because of this, Louis was tasked with taking care of his younger brothers, raising them by himself.",
+"madeline":"Madeline is from another version of the continent of Elyos. She was scouted and taught personally by Mauvier, before officially joining the Four Winds, serving Nel and Nil along with fellow Winds Zelestia and Gregory.",
+"mauvier":"Born in Firene, Mauvier was taken to Elusia by his mother, following his father's death. There, Mauvier met Veyle, and joined the Four Hounds, who seek to revive the Fell Dragon. His utmost priority is serving Veyle. He later joins the Divine Dragon in order to avenge Marni, and to further serve Veyle.",
+"merrin":"Merrin is a palace soldier of Solm and a retainer of Princess Timerra. She has a cool, chivalrous demeanour and loves all things beautiful, though she quickly gets bored when the attention is not on her.",
+"nel":"Nel was one of the many children Sombron fathered in another version of Elyos. During the Fell Dragon War, she and her twin brother Nil defected from their father, met Alear, and sided with them in the ensuing conflict. At the start of the Fell Xenologue, Nel and Nil summon a different Alear into their world and ask for their help, as all three venture into a quest where they recover the seven Emblem Bracelets to save their version of Elyos.",
+"pandreo":"A member of the Sentinels. Though deeply religious, he loves to party more than just about anyone.",
+"panette":"Princess Timerra's retainer. She has a tendency to speak in erratic and somewhat stilted tones.",
+"rafal":"Rafal was one of the many children Sombron fathered in another version of Elyos. During the Fell Dragon War, he was friends with Nil—Nel's twin—and, upon the former's request in his dying breath, Rafal assumed his friend's identity and became Nel's adoptive brother. Sometime after, he and Nel defected from their father's side, met Alear, and sided with them in the ensuing conflict.",
+"rosado":"Rosado is from a place called \"the village of the fair folk\", near the Lake of Mystery. The village holds a culture that allows individuals to dress and express themselves any way they choose, causing Rosado to be a bit shocked at the difference of the outside world when he left. The village is mentioned by others as a place whose inhabitants never grow tired and can feast to their heart's content while never overfilling themselves.",
+"saphir":"Saphir is a knight from Brodia. She serves as a Royal Guard to King Morion. Hailing from a fishing town, Saphir lost her parents as a child, thirty years before the events of the game, when Elusians attacked her village from the sea. In her youth, she also had a rivalry with a childhood friend that she could never defeat. It was during the same village raid that she lost her friend as well. Afterwards, she decided to honor her wish to be the strongest.",
+"seadall":"Seadall is a renowned dancer and fortune-teller. He was born in a town on the Azure Coast, his father dying when he was still very young. He was raised by his mother for a time, also a fortune-teller, before she succumbed to an illness. After some time living as an orphan on the streets, he was picked up by a traveling caravan, and taught dancing by a teacher who he highly admired, but has passed away by the present.",
+"timerra":"Timerra is the eldest princess, daughter of the current queen, Seforia, and heiress apparent of Solm. She grew up in a free and unrestrained manner, often spending time away from the royal palace to be among her people and aid them with their problems directly. She and her retainers, Panette and Merrin, will often camp out and use themselves as bait to draw in bandits which they take out on their own.",
+"vander":"A Steward of the Dragon, long in the service of the Divine Dragon. He is a straight-laced, rigid gentleman.",
+"veyle":"Veyle was born in Gradlon as the daughter of Sombron and an unnamed Mage Dragon mother, and was the youngest of Sombron's children. During the First Fell Dragon War, Veyle never once saw battle. After all their other siblings had been killed, she first met Alear, during which Alear gave their dragonstone to Veyle to show that they would always be with her, and as a reminder that as long as the stone remained intact, they were still alive.",
+"yunaka":"Yunaka was born to a poor family in Brodia under the name Larimar. She was later abandoned by her parents and taken in by an assassin who trained her in his profession. Later, the assassin was afflicted by an incurable disease; he told Larimar that he set her up to succeed him, offered all the money they earned together as payment, and tasked her with killing him.",
+"zelestia":"Zelestia is a scion of another Elyos' Mage Dragon tribe, who was born with low magical power compared to her kin. In her world's Fell Dragon War, Sombron attempted to subjugate the Mage Dragon clan only to end up killing its members, leaving Zelestia as the only survivor due to her low power concealing her presence.",
+"zelkov":"Princess Ivy's retainer. An enigmatic man who's always absorbed in intrigues of his own making."
+};
+/* growth rates: HP, Str, Mag, Dex, Spd, Lck, Def, Res, Cha (%) */
+var GR={
+"alcryst":[65,30,10,40,45,30,20,15,10],
+"alear":[60,35,20,45,50,40,25,25,5],
+"alfred":[65,40,5,35,40,40,20,40,10],
+"amber":[65,45,0,25,30,35,5,35,15],
+"anna":[55,15,50,50,50,20,35,45,5],
+"boucheron":[85,20,0,50,45,35,20,15,20],
+"bunet":[65,30,10,40,35,45,25,40,10],
+"chlo":[75,25,35,40,55,30,25,25,5],
+"citrinne":[45,10,40,25,30,20,40,25,5],
+"clanne":[40,35,10,40,50,30,25,20,5],
+"cline":[50,35,25,30,45,30,40,50,5],
+"diamant":[75,30,15,20,40,40,25,20,15],
+"etie":[45,40,0,25,35,25,30,25,5],
+"fogado":[60,30,25,30,55,30,35,25,10],
+"framme":[55,30,25,35,55,25,30,25,0],
+"goldmary":[65,30,5,25,25,55,25,25,5],
+"gregory":[55,30,50,20,25,35,50,25,5],
+"hortensia":[40,20,20,35,50,25,55,50,0],
+"ivy":[55,25,30,25,40,30,35,15,10],
+"jade":[55,35,25,35,30,40,30,20,10],
+"jean":[50,20,20,35,40,25,20,25,5],
+"kagetsu":[60,30,15,50,50,40,25,40,10],
+"lapis":[55,25,20,35,55,35,30,25,5],
+"lindon":[65,25,25,25,40,25,40,15,10],
+"louis":[75,40,0,25,25,50,20,25,15],
+"madeline":[75,50,20,15,15,55,25,25,10],
+"mauvier":[70,35,40,40,35,50,45,15,15],
+"merrin":[55,25,25,40,50,30,30,25,10],
+"nel":[55,30,25,40,45,30,35,30,10],
+"pandreo":[60,5,30,45,45,15,55,30,15],
+"panette":[75,45,10,40,25,30,15,20,15],
+"rafal":[70,40,10,40,35,45,20,10,10],
+"rosado":[75,45,25,40,45,30,30,20,5],
+"saphir":[80,35,0,25,30,30,5,20,10],
+"seadall":[55,25,15,25,50,25,25,35,10],
+"timerra":[55,25,25,45,45,30,30,30,10],
+"vander":[60,25,10,25,35,35,20,10,5],
+"veyle":[40,25,45,35,30,25,35,20,0],
+"yunaka":[50,35,25,40,45,15,45,25,5],
+"zelestia":[60,35,35,35,50,30,35,20,5],
+"zelkov":[65,35,15,40,35,35,15,25,10]
+};
+
+var HL={LY:"Lythos",FI:"Firene",BR:"Brodia",SO:"Solm",EL:"Elusia",OT:"Other",FX:"Fell Xenologue (DLC)"};
+var GORDER=["LY","FI","BR","SO","EL","OT","FX"];
+var JORDER=["p00","c01","c02","c03","c04","c06","c07","c08","c09","c11","c12","c13","c14","c15","c16","c18","c19","c21","c22","x01","x02","fx"];
+var JL={p00:"Prologue",c01:"Chapter 1",c02:"Chapter 2",c03:"Chapter 3",c04:"Chapter 4",c06:"Chapter 6",c07:"Chapter 7",c08:"Chapter 8",c09:"Chapter 9",c11:"Chapter 11",c12:"Chapter 12",c13:"Chapter 13",c14:"Chapter 14",c15:"Chapter 15",c16:"Chapter 16",c18:"Chapter 18",c19:"Chapter 19",c21:"Chapter 21",c22:"Chapter 22",x01:"Paralogue 1",x02:"Paralogue 2",fx:"Fell Xenologue (DLC)"};
+var D={};CH.forEach(function(r){D[norm(r[0])]=r});
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));$("warn").hidden=true}catch(e){$("warn").hidden=false}}
+if(!st.r1){CH.forEach(function(r){var k=norm(r[0]);if(!st.chars.some(function(c){return norm(c.name)===k}))st.chars.push({id:"r"+k,name:r[0],role:r[1],house:r[2]})});st.r1=1;save()}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function escLead(s){s=String(s==null?"":s);var i=s.indexOf(":");return i<0?esc(s):"<b>"+esc(s.slice(0,i+1))+"</b>"+esc(s.slice(i+1))}
+function chRec(c){var d=D[norm(c.name)];return d?d[5]:""}
+function chLbl(c){var d=D[norm(c.name)];return d?d[4]:""}
+function chHouse(c){var d=D[norm(c.name)];return d?d[2]:""}
+function ctHtml(c){var k=norm(c.name),t=[];
+  if(BIO[k])t.push(["Background",'<span>Background story</span>'+esc(BIO[k])]);
+  if(GR[k])t.push(["Growth",'<span>Growth rates (%)</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'</b></div>'}).join("")+'</div>']);
+  var rc=chRec(c);
+  if(rc)t.push(["Recruitment",'<span>How to recruit</span>'+escLead(rc)]);
+  return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
+function fb(t){return"img/Fire-Emblem-Engage_characters_"+String(t).replace(/\u00e9/g,"e").replace(/\u00c9/g,"e").replace(/ /g,"-")+".png"}
+function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
+function av(c){return'<img class="av" src="'+esc(c.img||fb(c.name))+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">'}
+function item(c,n){var f=st.favs.indexOf(c.id)>-1,rc=chRec(c),h=chHouse(c);
+  return'<li'+(f?' class="fav"':'')+'>'+av(c)+'<span><span class="nm">'+(f?'\u2605 ':'')+esc(c.name)+'</span><span class="nt">'+esc(c.role||"")+(h&&c.role?' \u00b7 ':'')+(h?esc(HL[h]||""):"")+'</span></span>'+(n?'<span class="st">'+n+'</span>':'')+'</li>'}
+function availHtml(list){
+  var h='<p class="sub">After Chapter 1 you lead one house; its members join from the start. From Chapter 2 you can recruit students of other houses by meeting their stat and skill requirements \u2014 both drop as your support level with them rises (an A support removes them entirely). A B support can even make them offer to join on their own.</p>';
+  var G={};
+  list.forEach(function(c){var d=D[norm(c.name)];if(!d)return;
+    var k=d[3]||"start";(G[k]=G[k]||[]).push(c)});
+  var shown=0;
+  JORDER.forEach(function(k){
+    var grp=(G[k]||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    if(!grp.length)return;shown+=grp.length;
+    h+='<h2 class="gh">'+esc(JL[k])+' <small>('+grp.length+')</small></h2><ul class="al">'+grp.map(function(c){return item(c,"")}).join("")+'</ul>'});
+  Object.keys(G).forEach(function(k){if(JORDER.indexOf(k)<0&&G[k].length){shown+=G[k].length;h+='<h2 class="gh">'+esc(G[k][0].joinLabel||"Later")+' <small>('+G[k].length+')</small></h2><ul class="al">'+G[k].map(function(c){return item(c,"")}).join("")+'</ul>'}});
+  if(!shown)h+='<p class="empty">No characters found.</p>';
+  return h}
+function groups(list,card){
+  var h="";
+  if($("pf").value==="allc")return'<div class="grid">'+list.map(card).join("")+'</div>';
+  GORDER.forEach(function(hk){
+    var l=list.filter(function(c){return chHouse(c)===hk});
+    if(l.length)h+='<h2 class="gh">'+esc(HL[hk])+' <small>('+l.length+')</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
+  var rest=list.filter(function(c){return GORDER.indexOf(chHouse(c))<0});
+  if(rest.length)h+='<h2 class="gh">Other <small>('+rest.length+')</small></h2><div class="grid">'+rest.map(card).join("")+'</div>';
+  return h}
+$("sort").innerHTML='<option value="fav">Favorites first</option><option value="name">Sort by name</option>';
+$("pf").value="allc";
+function render(){
+  var q=$("q").value.toLowerCase(),sort=$("sort").value;
+  var list=st.chars.filter(function(c){return (c.name+" "+(c.role||"")).toLowerCase().indexOf(q)>-1});
+  var pf=$("pf").value;if(pf!=="all"&&pf!=="allc")list=list.filter(function(c){return chHouse(c)===pf});
+  if(view==="av"){$("out").innerHTML=availHtml(list);return}
+  if(view==="fav")list=list.filter(function(c){return st.favs.indexOf(c.id)>-1});
+  list.sort(function(a,b){if(sort==="fav"){var d=(st.favs.indexOf(b.id)>-1)-(st.favs.indexOf(a.id)>-1);return d||a.name.localeCompare(b.name)}return a.name.localeCompare(b.name)});
+  var h="";
+  if(!list.length){h='<p class="empty">'+(view==="fav"?"You have no favorites yet. Click the star on a character to pick one.":"No characters found.")+'</p>'}
+  else if(view==="fav"){
+    h='<div class="tw"><table><thead><tr><th></th>'+list.map(function(c){return'<th>'+av(c)+esc(c.name)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Class</td>'+list.map(function(c){return'<td>'+esc(c.role||"\u2013")+'</td>'}).join("")+'</tr><tr><td>House</td>'+list.map(function(c){var hk=chHouse(c);return'<td>'+esc(HL[hk]||"\u2013")+'</td>'}).join("")+'</tr><tr><td>Joins</td>'+list.map(function(c){return'<td>'+esc(chLbl(c)||"\u2013")+'</td>'}).join("")+'</tr>';
+    if(list.some(function(c){return GR[norm(c.name)]}))h+='<tr><td>Growth total</td>'+list.map(function(c){var g=GR[norm(c.name)];return'<td>'+(g?g.reduce(function(a,b){return a+b},0)+'%':'\u2013')+'</td>'}).join("")+'</tr>';
+    h+='</tbody></table></div>';
+  } else {
+    var card=function(c){
+      var f=st.favs.indexOf(c.id)>-1,hk=chHouse(c);
+      return'<article class="card'+(f?' fav':'')+'"><div class="ph"><img src="'+esc(c.img||fb(c.name))+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy"></div><div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role||"")+(hk&&c.role?' \u00b7 ':'')+(hk?esc(HL[hk]||""):"")+'</small></div>'+
+      '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'\u2605':'\u2606')+'</button></div>'+
+      '<p class="jn"><b>'+esc(chLbl(c)||"")+'</b>'+(chRec(c)?'<br>'+esc(chRec(c)):'')+'</p>'+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
+    h=groups(list,card);
+  }
+  $("out").innerHTML=h;
+}
+function openEdit(id){
+  editId=id;var c=id?st.chars.filter(function(x){return x.id===id})[0]:{name:"",role:""};
+  $("ed-t").textContent=id?"Edit character":"New character";
+  $("e-name").value=c.name;$("e-role").value=c.role||"";$("e-play").value=chHouse(c)||"";
+  $("e-del").style.display=id?"":"none";$("e-del").textContent="Delete";
+  $("ed").showModal();
+}
+$("e-ok").onclick=function(){
+  var name=$("e-name").value.trim();if(!name){$("e-name").focus();return}
+  if(editId){var c=st.chars.filter(function(x){return x.id===editId})[0];c.name=name;c.role=$("e-role").value.trim();c.house=$("e-play").value||undefined}
+  else st.chars.push({id:"c"+Date.now(),name:name,role:$("e-role").value.trim(),house:$("e-play").value||undefined});
+  save();$("ed").close();render();
+};
+$("e-x").onclick=function(){$("ed").close()};
+$("e-del").onclick=function(){
+  if($("e-del").textContent!=="Are you sure?"){$("e-del").textContent="Are you sure?";return}
+  st.chars=st.chars.filter(function(x){return x.id!==editId});st.favs=st.favs.filter(function(x){return x!==editId});
+  save();$("ed").close();render();
+};
+$("add").onclick=function(){openEdit(null)};
+$("io").onclick=function(){$("io-t").value=JSON.stringify(st,null,1);$("io-m").textContent="";$("io-d").showModal()};
+$("io-x").onclick=function(){$("io-d").close()};
+$("io-ok").onclick=function(){
+  try{var d=JSON.parse($("io-t").value);
+    if(!Array.isArray(d.chars))throw 0;
+    d.chars=d.chars.filter(function(c){return c&&c.name}).map(function(c,i){return{id:String(c.id||"i"+i),name:String(c.name),role:String(c.role||""),house:c.house?String(c.house):undefined}});
+    d.favs=Array.isArray(d.favs)?d.favs.map(String):[];
+    st=d;save();render();$("io-d").close();
+  }catch(e){$("io-m").textContent="This is not a valid list. It must contain an object with a chars array."}
+};
+document.addEventListener("click",function(e){
+  var tb=e.target.closest("[data-cti]");
+  if(tb){var w=tb.closest(".ct"),i=+tb.dataset.cti;
+    [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
+    [].slice.call(w.querySelectorAll(".ctb button")).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+    return}
+  var f=e.target.closest("[data-fav]"),ed=e.target.closest("[data-edit]");
+  if(f){var id=f.dataset.fav,ix=st.favs.indexOf(id);if(ix>-1)st.favs.splice(ix,1);else st.favs.push(id);save();render()}
+  if(ed)openEdit(ed.dataset.edit);
+});
+function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fav").setAttribute("aria-pressed",v==="fav");$("t-av").setAttribute("aria-pressed",v==="av");render()}
+$("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
+$("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
+render();
+</script>
+</body>
+</html>

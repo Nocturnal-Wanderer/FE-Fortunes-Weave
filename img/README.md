@@ -45,3 +45,16 @@ Voorbeelden:
 De meegeleverde Three Houses-afbeeldingen zijn de officiële `FETH`-karakterkunst
 van fireemblemwiki.org (© Nintendo / Intelligent Systems / Koei Tecmo / Fire Emblem Wiki).
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
+
+**Engage** (`engage.html`) gebruikt dezelfde automatische zoekfunctie:
+
+    Fire-Emblem-Engage_characters_<Naam>.png
+
+Voorbeelden:
+
+- `Fire-Emblem-Engage_characters_Alear.png`
+- `Fire-Emblem-Engage_characters_Celine.png` (accenten worden weggelaten in de bestandsnaam)
+
+De meegeleverde Engage-afbeeldingen zijn de officiële "Ally Notebook"-kunst
+(`Cg fe17 ...`) van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki).
+Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
