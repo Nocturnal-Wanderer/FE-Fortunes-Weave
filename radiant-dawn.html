@@ -183,7 +183,7 @@ function chRec(c){var d=D[norm(c.name)];return d?d[5]:""}
 function chLbl(c){var d=D[norm(c.name)];return d?"Part "+d[2]+" \u00b7 "+d[4]:""}
 function isNgp(c){var d=D[norm(c.name)];return!!d&&d[5].indexOf("|ngp")>-1}
 function ctHtml(c){var k=norm(c.name),t=[];
-  if(BIO[k])t.push(["Profile",'<span>Background story</span>'+esc(BIO[k])]);
+  if(BIO[k])t.push(["Background",'<span>Background story</span>'+esc(BIO[k])]);
   if(GR[k])t.push(["Growth",'<span>Growth rates (%)</span><div class="gr">'+S.map(function(s,i){return'<div><i>'+s[1]+'</i><b>'+GR[k][i]+'</b></div>'}).join("")+'</div>']);
   var rc=chRec(c);
   if(rc)t.push(["Recruitment",'<span>How to recruit</span>'+escLead(rc.replace("|ngp",""))]);
