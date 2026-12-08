@@ -189,15 +189,7 @@ function ctHtml(c){var k=norm(c.name),t=[];
   return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
 function fb(t){return"img/Radiant-Dawn_characters_"+String(t).replace(/ /g,"-")+".png"}
 function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
-function av(c){return c.img?'<img class="av" src="'+esc(c.img)+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)">':c.fileImg?'<img class="av" src="'+esc(c.fileImg)+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">':'<span class="av">'+esc(c.name.charAt(0))+'</span>'}
-function probeImgs(done){
- var left=st.chars.length;if(!left){done();return}
- function dec(){if(--left===0)done()}
- st.chars.forEach(function(c){
-  var src=fb(c.name),im=new Image();
-  im.onload=function(){c.fileImg=src;dec()};
-  im.onerror=dec;
-  im.src=src;})}
+function av(c){return'<img class="av" src="'+esc(c.img||fb(c.name))+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">'}
 function item(c,n){var f=st.favs.indexOf(c.id)>-1,rc=chRec(c);
   return'<li'+(f?' class="fav"':'')+'>'+av(c)+'<span><span class="nm">'+(f?'★ ':'')+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</span><span class="nt">'+esc(c.role||"")+(rc?'. '+esc(rc.replace("|ngp","")):"")+'</span></span>'+(n?'<span class="st">'+n+'</span>':'')+'</li>'}
 function availHtml(list){
@@ -246,7 +238,7 @@ function render(){
   } else {
     var card=function(c){
       var f=st.favs.indexOf(c.id)>-1;
-      return'<article class="card'+(f?' fav':'')+'"><div class="ph">'+(c.img||c.fileImg?'<img src="'+esc(c.img||c.fileImg)+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">':'<span class="ini">'+esc(c.name.charAt(0))+'</span>')+'</div><div class="top"><div><h3>'+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</h3><small>'+esc(c.role||"")+'</small></div>'+
+      return'<article class="card'+(f?' fav':'')+'"><div class="ph"><img src="'+esc(c.img||fb(c.name))+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy"></div><div class="top"><div><h3>'+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</h3><small>'+esc(c.role||"")+'</small></div>'+
       '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'★':'☆')+'</button></div>'+
       '<p class="jn"><b>'+esc(chLbl(c)||"")+'</b>'+(chRec(c)?'<br>'+esc(chRec(c).replace("|ngp","")):'')+'</p>'+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
     h=groups(list,card);
@@ -280,7 +272,7 @@ $("io-ok").onclick=function(){
     if(!Array.isArray(d.chars))throw 0;
     d.chars=d.chars.filter(function(c){return c&&c.name}).map(function(c,i){return{id:String(c.id||"i"+i),name:String(c.name),role:String(c.role||""),part:c.part?String(c.part):undefined}});
     d.favs=Array.isArray(d.favs)?d.favs.map(String):[];
-    st=d;save();render();probeImgs(render);$("io-d").close();
+    st=d;save();render();$("io-d").close();
   }catch(e){$("io-m").textContent="This is not a valid list. It must contain an object with a chars array."}
 };
 document.addEventListener("click",function(e){
@@ -297,7 +289,7 @@ function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fa
 $("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-pt]");if(b){part=+b.dataset.pt;render()}});
 $("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
-render();probeImgs(render);
+render();
 </script>
 </body>
 </html>
