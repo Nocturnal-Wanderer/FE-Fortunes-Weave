@@ -29,8 +29,20 @@ Voorbeelden:
 - `Radiant-Dawn_characters_Micaiah.png`
 - `Radiant-Dawn_characters_Black-Knight.png` (spaties worden een streepje)
 
+**Swipe-galerij per personage:** naast de hoofd-kunst kunnen er extra
+afbeeldingen per personage staan die heen en weer geswipet/geklikt kunnen worden:
+
+    Radiant-Dawn_characters_<Naam>_portrait.png  (RD in-game portret)
+    Radiant-Dawn_characters_<Naam>_por.png       (Path of Radiance-portret)
+
+Voorbeelden:
+
+- `Radiant-Dawn_characters_Nephenee_portrait.png`
+- `Radiant-Dawn_characters_Ike_por.png`
+
 De meegeleverde Radiant Dawn-afbeeldingen zijn de officiële karakterkunst
-van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki).
+van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki);
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe10/fe09.png`).
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
 
 **Three Houses** (`three-houses.html`) gebruikt dezelfde automatische zoekfunctie:

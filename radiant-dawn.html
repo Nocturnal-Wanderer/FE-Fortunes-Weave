@@ -35,8 +35,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:hidden}
 .card.fav{border-color:var(--gold)}
-.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer;position:relative;touch-action:pan-y}
+.ph .gs{grid-area:1/1;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s}
+.ph .gs.on{opacity:1}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:34px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:#fff;border-radius:8px;font-size:1.25rem;line-height:1;cursor:pointer;padding:0;opacity:0;transition:opacity .15s;z-index:2}
+.ph:hover .gbtn,.gbtn:focus-visible{opacity:1}
+.gbtn.gl{left:8px}.gbtn.gr{right:8px}
+.gdots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;z-index:2}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.gdots i.on{background:#fff}
+@media (hover:none){.gbtn{opacity:.85}}
 .ini{font:700 4rem Cinzel,Georgia,serif;color:var(--mut);opacity:.6}
 .av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;margin:0 0 6px auto;background:var(--track);color:var(--mut);font:700 1.3rem Cinzel,Georgia,serif;overflow:hidden}
 .top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -194,6 +202,12 @@ function ctHtml(c){var k=norm(c.name),t=[];
   else t.push(["Recruitment",'<span>How to recruit</span>Joins automatically at the start of '+esc(chLbl(c)||"their chapter")+"."]);
   return'<div class="ct"><div class="ctb">'+t.map(function(x,i){return'<button type="button" data-cti="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join("")+'</div>'+t.map(function(x,i){return'<div class="ctc"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join("")+'</div>'}
 function fb(t){return"img/Radiant-Dawn_characters_"+String(t).replace(/ /g,"-")+".png"}
+var PX={"micaiah":["portrait"],"edward":["portrait"],"leonardo":["portrait"],"nolan":["portrait"],"laura":["portrait"],"sothe":["portrait","por"],"ilyana":["portrait","por"],"aran":["portrait"],"meg":["portrait"],"volug":["portrait"],"jill":["portrait","por"],"tauroneo":["portrait","por"],"zihark":["portrait","por"],"fiona":["portrait"],"tormod":["portrait","por"],"muarim":["portrait","por"],"vika":["portrait"],"nailah":["portrait"],"rafiel":["portrait"],"blackknight":["portrait","por"],"elincia":["portrait","por"],"marcia":["portrait","por"],"leanne":["portrait","por"],"nealuchi":["portrait","por"],"haar":["portrait","por"],"brom":["portrait","por"],"nephenee":["portrait","por"],"heather":["portrait"],"lucia":["portrait","por"],"mordecai":["portrait","por"],"lethe":["portrait","por"],"geoffrey":["portrait","por"],"kieran":["portrait","por"],"astrid":["portrait","por"],"makalov":["portrait","por"],"danved":["portrait"],"calill":["portrait","por"],"ike":["portrait","por"],"titania":["portrait","por"],"soren":["portrait","por"],"mist":["portrait","por"],"rolf":["portrait","por"],"boyd":["portrait","por"],"oscar":["portrait","por"],"shinon":["portrait","por"],"gatrie":["portrait","por"],"rhys":["portrait","por"],"mia":["portrait","por"],"ranulf":["portrait","por"],"kyza":["portrait"],"lyre":["portrait"],"reyson":["portrait","por"],"janaff":["portrait","por"],"ulki":["portrait","por"],"sigrun":["portrait","por"],"tanith":["portrait","por"],"skrimir":["portrait"],"naesala":["portrait","por"],"sanaki":["portrait","por"],"tibarn":["portrait","por"],"pelleas":["portrait"],"stefan":["portrait","por"],"oliver":["portrait","por"],"bastian":["portrait","por"],"volke":["portrait","por"],"caineghis":["portrait","por"],"giffca":["portrait","por"],"kurthnaga":["portrait","por"],"ena":["portrait","por"],"renning":["portrait","por"],"nasir":["portrait","por"],"gareth":["portrait","por"],"lehran":["portrait"]};
+function fbx(t,s){return fb(t).replace(/\.png$/,"_"+s+".png")}
+function slides(c){var k=norm(c.name),a=[c.img||fb(c.name)];(PX[k]||[]).forEach(function(s){a.push(fbx(c.name,s))});return a}
+function gal(c){var a=slides(c),h='<div class="ph" data-nm="'+esc(c.name)+'">';a.forEach(function(src,i){h+='<img class="gs'+(i?'':' on')+'" src="'+esc(src)+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="gFail(this)" loading="lazy">'});if(a.length>1)h+='<button class="gbtn gl" type="button" data-gd="-1" aria-label="Previous image">\u2039</button><button class="gbtn gr" type="button" data-gd="1" aria-label="Next image">\u203a</button><div class="gdots">'+a.map(function(_,i){return'<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div>';return h+'</div>'}
+function gGo(p,d){var im=[].slice.call(p.querySelectorAll(".gs"));if(im.length<2)return;var cur=0;im.forEach(function(x,i){if(x.classList.contains("on"))cur=i});var nx=(cur+d+im.length)%im.length;im[cur].classList.remove("on");im[nx].classList.add("on");[].slice.call(p.querySelectorAll(".gdots i")).forEach(function(x,i){x.classList.toggle("on",i===nx)})}
+function gFail(el){var p=el.closest(".ph");el.remove();if(!p)return;var im=p.querySelectorAll(".gs"),ds=p.querySelectorAll(".gdots i");if(ds.length>im.length)ds[ds.length-1].remove();if(!im.length){p.innerHTML="";var s=document.createElement("span");s.className="ini";s.textContent=(p.getAttribute("data-nm")||"?").charAt(0);p.appendChild(s)}else if(!p.querySelector(".gs.on")){im[0].classList.add("on");if(ds[0])ds[0].classList.add("on")}}
 function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
 function av(c){return'<img class="av" src="'+esc(c.img||fb(c.name))+'" alt="" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">'}
 function item(c,n){var f=st.favs.indexOf(c.id)>-1,rc=chRec(c);
@@ -245,7 +259,7 @@ function render(){
   } else {
     var card=function(c){
       var f=st.favs.indexOf(c.id)>-1;
-      return'<article class="card'+(f?' fav':'')+'"><div class="ph"><img src="'+esc(c.img||fb(c.name))+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy"></div><div class="top"><div><h3>'+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</h3><small>'+esc(c.role||"")+'</small></div>'+
+      return'<article class="card'+(f?' fav':'')+'">'+gal(c)+'<div class="top"><div><h3>'+esc(c.name)+(isNgp(c)?'<span class="ngp">NG+</span>':'')+'</h3><small>'+esc(c.role||"")+'</small></div>'+
       '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'★':'☆')+'</button></div>'+
       '<p class="jn"><b>'+esc(chLbl(c)||"")+'</b>'+(chRec(c)?'<br>'+esc(chRec(c).replace("|ngp","")):'')+'</p>'+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
     h=groups(list,card);
@@ -283,6 +297,8 @@ $("io-ok").onclick=function(){
   }catch(e){$("io-m").textContent="This is not a valid list. It must contain an object with a chars array."}
 };
 document.addEventListener("click",function(e){
+  var gd=e.target.closest("[data-gd]");
+  if(gd){gGo(gd.closest(".ph"),+gd.dataset.gd);return}
   var tb=e.target.closest("[data-cti]");
   if(tb){var w=tb.closest(".ct"),i=+tb.dataset.cti;
     [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
@@ -296,6 +312,9 @@ function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fa
 $("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-pt]");if(b){part=+b.dataset.pt;render()}});
 $("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
+var swp=null;
+document.addEventListener("pointerdown",function(e){var p=e.target.closest(".ph");if(p&&p.querySelector(".gdots"))swp={p:p,x:e.clientX}});
+document.addEventListener("pointerup",function(e){if(!swp)return;var dx=e.clientX-swp.x,p=swp.p;swp=null;if(!(e.target.closest&&e.target.closest("[data-gd]"))&&Math.abs(dx)>40)gGo(p,dx<0?1:-1)});
 render();
 </script>
 </body>
