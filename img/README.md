@@ -40,6 +40,11 @@ Voorbeelden:
 - `Radiant-Dawn_characters_Nephenee_portrait.png`
 - `Radiant-Dawn_characters_Ike_por.png`
 
+**Three Houses** gebruikt hetzelfde galerij-systeem:
+
+    Fire-Emblem-Three-Houses_characters_<Naam>_portrait.png
+    Fire-Emblem-Three-Houses_characters_Byleth_portrait2.png (mannelijke Byleth)
+
 De meegeleverde Radiant Dawn-afbeeldingen zijn de officiële karakterkunst
 van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki);
 de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe10/fe09.png`).
@@ -55,7 +60,8 @@ Voorbeelden:
 - `Fire-Emblem-Three-Houses_characters_Bernadetta.png` (spaties worden een streepje)
 
 De meegeleverde Three Houses-afbeeldingen zijn de officiële `FETH`-karakterkunst
-van fireemblemwiki.org (© Nintendo / Intelligent Systems / Koei Tecmo / Fire Emblem Wiki).
+van fireemblemwiki.org (© Nintendo / Intelligent Systems / Koei Tecmo / Fire Emblem Wiki);
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe16.png`).
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
 
 **Engage** (`engage.html`) gebruikt dezelfde automatische zoekfunctie:
@@ -66,7 +72,9 @@ Voorbeelden:
 
 - `Fire-Emblem-Engage_characters_Alear.png`
 - `Fire-Emblem-Engage_characters_Celine.png` (accenten worden weggelaten in de bestandsnaam)
+- `Fire-Emblem-Engage_characters_Alear_portrait.png` (galerij: vrouwelijke Alear)
 
 De meegeleverde Engage-afbeeldingen zijn de officiële "Ally Notebook"-kunst
-(`Cg fe17 ...`) van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki).
+(`Cg fe17 ...`) van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki);
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe17.png`).
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
