@@ -30,10 +30,12 @@ Voorbeelden:
 - `Radiant-Dawn_characters_Black-Knight.png` (spaties worden een streepje)
 
 **Swipe-galerij per personage:** naast de hoofd-kunst kunnen er extra
-afbeeldingen per personage staan die heen en weer geswipet/geklikt kunnen worden:
+afbeeldingen per personage staan die heen en weer geswipet/geklikt kunnen worden.
+Nummering: `_portrait.png`, `_por.png`, `_portrait2.png` … `_portrait5.png`:
 
     Radiant-Dawn_characters_<Naam>_portrait.png  (RD in-game portret)
     Radiant-Dawn_characters_<Naam>_por.png       (Path of Radiance-portret)
+    Radiant-Dawn_characters_<Naam>_portrait2.png (variant/expressie/FEH/Emblem)
 
 Voorbeelden:
 
@@ -47,7 +49,9 @@ Voorbeelden:
 
 De meegeleverde Radiant Dawn-afbeeldingen zijn de officiële karakterkunst
 van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki);
-de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe10/fe09.png`).
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe09/fe10.png`,
+expressies en CYL-varianten), cameo-portretten (`fe13`–`fe17`) en FEH-portretten
+(`Portrait ... feh.png`) van fireemblemwiki.org.
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
 
 **Three Houses** (`three-houses.html`) gebruikt dezelfde automatische zoekfunctie:
@@ -61,7 +65,9 @@ Voorbeelden:
 
 De meegeleverde Three Houses-afbeeldingen zijn de officiële `FETH`-karakterkunst
 van fireemblemwiki.org (© Nintendo / Intelligent Systems / Koei Tecmo / Fire Emblem Wiki);
-de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe16.png`).
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe16.png`,
+expressies en CYL-varianten), Three Hopes-portretten (`fe18`/`fewa2`),
+Engage-Emblem-portretten (`fe17`) en FEH-portretten van fireemblemwiki.org.
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
 
 **Engage** (`engage.html`) gebruikt dezelfde automatische zoekfunctie:
@@ -76,5 +82,6 @@ Voorbeelden:
 
 De meegeleverde Engage-afbeeldingen zijn de officiële "Ally Notebook"-kunst
 (`Cg fe17 ...`) van fireemblemwiki.org (© Nintendo / Intelligent Systems / Fire Emblem Wiki);
-de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe17.png`).
+de galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe17.png`,
+expressies en CYL-varianten) en FEH-portretten van fireemblemwiki.org.
 Zelf geüploade afbeeldingen gaan ook hier vóór de bestanden uit deze map.
