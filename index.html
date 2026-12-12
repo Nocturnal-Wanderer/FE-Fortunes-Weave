@@ -35,8 +35,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 .card{overflow:hidden}.card.fav{border-color:var(--gold)}
-.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ph{display:grid;place-items:center;width:calc(100% + 28px);margin:-14px -14px 12px;padding:0;border:0;aspect-ratio:3/4;background:var(--track);overflow:hidden;cursor:pointer;position:relative;touch-action:pan-y}
+.ph .gs{grid-area:1/1;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s}
+.ph .gs.on{opacity:1}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:34px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:#fff;border-radius:8px;font-size:1.25rem;line-height:1;cursor:pointer;padding:0;opacity:0;transition:opacity .15s;z-index:2}
+.ph:hover .gbtn,.gbtn:focus-visible{opacity:1}
+.gbtn.gl{left:8px}.gbtn.gr{right:8px}
+.gdots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;z-index:2}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.gdots i.on{background:#fff}
+@media (hover:none){.gbtn{opacity:.85}}
 .ini{font:700 4rem Cinzel,Georgia,serif;color:var(--mut);opacity:.6}
 .av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;margin:0 0 6px auto;background:var(--track);color:var(--mut);font:700 1.3rem Cinzel,Georgia,serif;overflow:hidden}
 .imgrow{display:flex;gap:8px;align-items:center}.imgrow input{flex:1;min-width:0}
@@ -144,6 +152,12 @@ function kk(n){var k=norm(n);return ALIAS[k]||k}
 var REVAL={};Object.keys(ALIAS).forEach(function(a){var k=ALIAS[a];(REVAL[k]=REVAL[k]||[]).push(a.charAt(0).toUpperCase()+a.slice(1))});
 function cap(t){return String(t).charAt(0).toUpperCase()+String(t).slice(1)}
 function fb(t){return"img/Fire-Emblem-Fortunes-Weave_characters_"+String(t).replace(/ /g,"-")+".jpg"}
+var PX={"eshmel":["portrait","portrait1","portrait2","portrait3","portrait4"],"fortuna":["portrait"],"honghua":["portrait"],"troy":["portrait","portrait1","portrait2"],"cai":["portrait","portrait1","portrait2","portrait3"],"tialla":["portrait","portrait1"],"peter":["portrait","portrait1"],"ultand":["portrait","portrait1"],"dietrich":["portrait","portrait1","portrait2"],"fabio":["portrait"],"esmeralda":["portrait","portrait1"],"mikaela":["portrait","portrait1"],"theodora":["portrait","portrait1","portrait2","portrait3","portrait4"],"bonaventure":["portrait","portrait1"],"tobias":["portrait","portrait1"],"lysander":["portrait","portrait1"],"lilian":["portrait","portrait1"],"leda":["portrait","portrait1","portrait2","portrait3","portrait4"],"buccar":["portrait","portrait1","portrait2"],"sirocco":["portrait","portrait1","portrait2"],"mu":["portrait","portrait1","portrait2"],"olympia":["portrait","portrait1","portrait2"],"bertrand":["portrait","portrait1","portrait2","portrait3"],"gaitz":["portrait","portrait1"],"dante":["portrait","portrait1"],"goliath":["portrait","portrait1"],"jester":["portrait"],"talimun":["portrait","portrait1"],"ursula":["portrait","portrait1","portrait2","portrait3","portrait4"],"simon":["portrait","portrait1","portrait2"],"ludia":["portrait","portrait1"],"fianna":["portrait","portrait1"],"orchel":["portrait","portrait1","portrait2"],"diego":["portrait","portrait1"],"ninae":["portrait"],"seteth":["portrait","portrait1","portrait2","portrait3","portrait4"],"loretta":["portrait","portrait1"],"anatolia":["portrait","portrait1"],"shalan":["portrait","portrait1"],"nezha":["portrait","portrait1"],"dadao":["portrait","portrait1"],"halvin":["portrait","portrait1"],"solel":["portrait","portrait1"],"aurora":["portrait","portrait1"],"mars":["portrait","portrait1"],"kalla":["portrait"],"centurio":["portrait"],"sofia":["portrait","portrait1"],"anna":["portrait","portrait1","portrait2","portrait3","portrait4"],"nathan":["portrait"],"creek":["portrait"],"peppe":["portrait","portrait1"],"benditz":["portrait"],"alexandra":["portrait","portrait1","portrait2"],"nuzzuo":["portrait"],"jasmine":["portrait","portrait1","portrait2"],"inyoni":["portrait","portrait1"],"laksha":[],"zarcone":["portrait"],"kiroc":["portrait"],"guzran":["portrait"],"nydine":["portrait","portrait1"],"io":["portrait","portrait1","portrait2"],"catania":["portrait","portrait1"],"noctula":["portrait","portrait1"],"yangjie":["portrait"],"majide":["portrait"],"sothis":["portrait","portrait1","portrait2","portrait3","portrait4"],"iliana":["portrait"],"maria":["portrait","portrait1","portrait2","portrait3","portrait4"],"aswan":["portrait","portrait1"],"tahonia":["portrait"],"klapka":["portrait"]};
+function fbx(t,s){return fb(t).replace(/\.jpg$/,"_"+s+".png")}
+function slides(c){var k=kk(c.name),a=[c.img||c.fileImg||fb(c.name)];(PX[k]||[]).forEach(function(s){a.push(fbx(c.name,s))});return a}
+function gal(c){var a=slides(c),h='<div class="ph" data-nm="'+esc(c.name)+'"'+(c.id?' data-edit="'+c.id+'"':'')+'>';a.forEach(function(src,i){h+='<img class="gs'+(i?'':' on')+'" src="'+esc(src)+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="gFail(this)" loading="lazy">'});if(a.length>1)h+='<button class="gbtn gl" type="button" data-gd="-1" aria-label="Previous image">\u2039</button><button class="gbtn gr" type="button" data-gd="1" aria-label="Next image">\u203a</button><div class="gdots">'+a.map(function(_,i){return'<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div>';return h+'</div>'}
+function gGo(p,d){var im=[].slice.call(p.querySelectorAll(".gs"));if(im.length<2)return;var cur=0;im.forEach(function(x,i){if(x.classList.contains("on"))cur=i});var nx=(cur+d+im.length)%im.length;im[cur].classList.remove("on");im[nx].classList.add("on");[].slice.call(p.querySelectorAll(".gdots i")).forEach(function(x,i){x.classList.toggle("on",i===nx)})}
+function gFail(el){var p=el.closest(".ph");el.remove();if(!p)return;var im=p.querySelectorAll(".gs"),ds=p.querySelectorAll(".gdots i");if(ds.length>im.length)ds[ds.length-1].remove();if(!im.length){p.innerHTML="";var sp=document.createElement("span");sp.className="ini";sp.textContent=(p.getAttribute("data-nm")||"?").charAt(0);p.appendChild(sp)}else if(!p.querySelector(".gs.on")){im[0].classList.add("on");if(ds[0])ds[0].classList.add("on")}}
 function imgFail(el){var s=document.createElement("span");s.className=el.closest(".ph")?"ini":"av";s.textContent=(el.getAttribute("data-nm")||"?").charAt(0);el.replaceWith(s)}
 function probeImgs(done){
  var left=st.chars.length;if(!left){done();return}
@@ -225,7 +239,7 @@ function render(){
   } else {
     var card=function(c){
       var f=st.favs.indexOf(c.id)>-1;
-      return'<article class="card'+(f?' fav':'')+'"><button class="ph" data-edit="'+c.id+'" aria-label="Change image: '+esc(c.name)+'">'+(c.img||c.fileImg?'<img src="'+esc(c.img||c.fileImg)+'" alt="'+esc(c.name)+'" data-nm="'+esc(c.name)+'" onerror="imgFail(this)" loading="lazy">':'<span class="ini">'+esc(c.name.charAt(0))+'</span>')+'</button><div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role)+'</small></div>'+
+      return'<article class="card'+(f?' fav':'')+'">'+gal(c)+'<div class="top"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.role)+'</small></div>'+
       '<button class="star'+(f?' on':'')+'" data-fav="'+c.id+'" aria-pressed="'+f+'" aria-label="Favorite: '+esc(c.name)+'">'+(f?'★':'☆')+'</button></div>'+
       (lineFor(c)?'<p class="avl">'+lineFor(c)+'</p>':'')+ctHtml(c)+'<button class="b" data-edit="'+c.id+'">Edit</button></article>'};
     h=groups(list,card);
@@ -293,6 +307,8 @@ document.addEventListener("click",function(e){
     [].slice.call(w.querySelectorAll(".ctc")).forEach(function(p,j){p.hidden=j!==i});
     [].slice.call(w.querySelectorAll(".ctb button")).forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
     return}
+  var gd=e.target.closest("[data-gd]");
+  if(gd){gGo(gd.closest(".ph"),+gd.dataset.gd);return}
   var f=e.target.closest("[data-fav]"),ed=e.target.closest("[data-edit]");
   if(f){var id=f.dataset.fav,ix=st.favs.indexOf(id);if(ix>-1)st.favs.splice(ix,1);else st.favs.push(id);save();render()}
   if(ed)openEdit(ed.dataset.edit);
@@ -301,6 +317,9 @@ function tab(v){view=v;$("t-all").setAttribute("aria-pressed",v==="all");$("t-fa
 $("t-all").onclick=function(){tab("all")};$("t-fav").onclick=function(){tab("fav")};$("t-av").onclick=function(){tab("av")};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-rt]");if(b){route=+b.dataset.rt;render()}});
 $("q").oninput=render;$("sort").onchange=render;$("pf").onchange=render;
+var swp=null;
+document.addEventListener("pointerdown",function(e){var p=e.target.closest(".ph");if(p&&p.querySelector(".gdots"))swp={p:p,x:e.clientX}});
+document.addEventListener("pointerup",function(e){if(!swp)return;var dx=e.clientX-swp.x,p=swp.p;swp=null;if(!(e.target.closest&&e.target.closest("[data-gd]"))&&Math.abs(dx)>40)gGo(p,dx<0?1:-1)});
 render();
 probeImgs(render);
 </script>

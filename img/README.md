@@ -20,6 +20,21 @@ van het karakter (eerste poging raakt; bekende alternatieve namen worden
 als reserve geprobeerd). Afbeeldingen die een bezoeker zelf in de app
 uploadt gaan vóór de afbeeldingen uit deze map.
 
+**Fortune's Weave** gebruikt ook het galerij-systeem (swipen tussen
+meerdere afbeeldingen per personage):
+
+    Fire-Emblem-Fortunes-Weave_characters_<Naam>_portrait.png
+    Fire-Emblem-Fortunes-Weave_characters_<Naam>_portrait2.png
+
+Voorbeelden:
+
+- `Fire-Emblem-Fortunes-Weave_characters_Cai_portrait.png`
+- `Fire-Emblem-Fortunes-Weave_characters_Sha-Lan_portrait2.png` (spaties worden een streepje)
+
+De galerij-afbeeldingen zijn de in-game portretten (`Portrait ... fe18.png`,
+expressies), FEH-portretten en cameo's van fireemblemwiki.org
+(© Nintendo / Intelligent Systems / Fire Emblem Wiki).
+
 **Radiant Dawn** (`radiant-dawn.html`) gebruikt dezelfde automatische zoekfunctie:
 
     Radiant-Dawn_characters_<Naam>.png
